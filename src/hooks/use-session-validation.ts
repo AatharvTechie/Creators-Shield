@@ -22,12 +22,12 @@ export function useSessionValidation() {
 
         if (!data.valid || data.forceLogout) {
           console.log('🔒 Session invalid, forcing logout');
-          
+
           // Clear all auth data
           localStorage.removeItem('creator_jwt');
           localStorage.removeItem('user_email');
           sessionStorage.clear();
-          
+
           // Redirect to login
           window.location.href = '/auth/login?message=session_logged_out';
         }
@@ -40,7 +40,7 @@ export function useSessionValidation() {
     checkSessionStatus();
 
     // Set up periodic check
-    intervalRef.current = setInterval(checkSessionStatus, 30000); // 30 seconds
+    intervalRef.current = setInterval(checkSessionStatus, 10000); // 10 seconds
 
     return () => {
       if (intervalRef.current) {

@@ -1,13 +1,13 @@
 
 export interface User {
-  id: string; 
+  id: string;
   uid: string; // Firebase UID
   name?: string | null;
   displayName?: string | null;
   email: string | null;
   image?: string | null; // From OAuth provider
   role: 'creator' | 'admin';
-  joinDate: string; 
+  joinDate: string;
   platformsConnected: ('youtube' | 'instagram' | 'tiktok' | 'web')[];
   youtubeChannelId?: string;
   status: 'active' | 'suspended' | 'deactivated';
@@ -27,6 +27,13 @@ export interface User {
   plan?: 'free' | 'monthly' | 'yearly' | 'expired';
   planExpiry?: Date;
   subscriptionId?: string;
+  channelGuard?: {
+    antiSpam: boolean;
+    copyrightAlerts: boolean;
+    realTimeProtection: boolean;
+    whitelist: string[];
+    syncInterval: 'daily' | 'weekly' | 'manual';
+  };
 }
 
 /**
@@ -44,6 +51,9 @@ export interface UserAnalytics {
     views: number;
     subscribers: number;
   }[];
+  videoCount?: number;
+  avgViewsPerVideo?: number;
+  subscriberGrowth?: number;
 }
 
 /**
@@ -74,7 +84,7 @@ export interface Violation {
   infringingContentSnippet: string;
   matchedURL: string;
   platform: 'youtube' | 'web' | 'instagram' | 'tiktok';
-  matchScore: number; 
+  matchScore: number;
   detectedAt: string; // ISO date string
   status: 'pending_review' | 'action_taken' | 'dismissed';
   timeline: { status: string; date: string }[];
@@ -173,4 +183,11 @@ export type DashboardData = {
   analytics: UserAnalytics | null;
   activity: any[];
   user: User | undefined;
+  usageStats?: {
+    youtubeChannels: number;
+    videosMonitored: number;
+    violationDetections: number;
+    dmcaRequests: number;
+    platformsConnected: number;
+  };
 } | null;

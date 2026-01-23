@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { FaShieldAlt, FaRegSmile, FaRocket, FaRegLightbulb, FaStar, FaHandshake, FaLock, FaUsers, FaCrown, FaGem, FaCalendar, FaClock, FaCheck } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { WhatsAppButton, WhatsAppLink } from "@/components/ui/whatsapp-button";
+import { cn } from "@/lib/utils";
+import { CookieSettingsDialog } from "@/components/layout/cookie-settings-dialog";
 
 function useScrollFadeIn() {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,9 +44,10 @@ export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
   const [heroVisible, setHeroVisible] = useState(false);
   const [showCS, setShowCS] = useState(false);
-  const [showDialog, setShowDialog] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showCookieSettings, setShowCookieSettings] = useState(false);
 
   // Animate CS character after short delay
   useEffect(() => {
@@ -113,7 +116,7 @@ export default function Home() {
           </div>
           <div className="mt-2 text-blue-200 text-sm sm:text-base md:text-lg font-semibold tracking-widest animate-fade-in-up delay-200 text-center">Your Content. Your Power.</div>
         </div>
-        
+
         {/* Hero Content - Responsive */}
         <div className={`w-full max-w-4xl text-center mx-auto transition-all duration-700 ${heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-4 sm:mb-6 drop-shadow-xl tracking-tight leading-tight animate-fade-in px-2">
@@ -122,68 +125,123 @@ export default function Home() {
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-blue-200 mb-6 sm:mb-8 leading-relaxed animate-fade-in delay-200 px-4 sm:px-8">
             The ultimate platform for content creators to protect their work, maximize revenue, and focus on what matters most - creating amazing content.
           </p>
-          
+
           {/* Responsive Button Group */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center animate-fade-in delay-400 px-4">
-            <Button 
-              onClick={handlePlanClick} 
+            <Button
+              onClick={handlePlanClick}
               className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-base sm:text-lg font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-full shadow-lg transition-all duration-200 transform hover:scale-105 touch-target"
             >
               Start Free Trial
             </Button>
-            <Button 
-              variant="outline" 
-              onClick={() => setShowDialog(true)} 
+            <Button
+              variant="outline"
+              onClick={() => setShowDemo(true)}
               className="w-full sm:w-auto border-2 border-blue-400 text-blue-300 hover:bg-blue-400 hover:text-white text-base sm:text-lg font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-full transition-all duration-200 transform hover:scale-105 touch-target"
             >
               Watch Demo
             </Button>
-            <Link 
-              href="/faq" 
+            <button
+              onClick={() => document.getElementById('what-is-cs')?.scrollIntoView({ behavior: 'smooth' })}
               className="w-full sm:w-auto text-center text-blue-300 hover:text-blue-200 text-base sm:text-lg font-semibold underline touch-target py-3 sm:py-4"
             >
               Learn More
-            </Link>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Dialog for Get Started - Responsive */}
-      {showDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in p-4">
-          <div className="bg-[#232946] rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 max-w-sm sm:max-w-md md:max-w-xl w-full text-center border-2 sm:border-4 border-blue-500 animate-scale-in overflow-y-auto max-h-[90vh]">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 sm:mb-6 text-blue-300 drop-shadow-xl tracking-tight">Welcome to CreatorShield!</h2>
-            <div className="text-sm sm:text-base md:text-lg lg:text-2xl text-gray-200 mb-6 sm:mb-8 font-medium text-center leading-relaxed">
-              CreatorShield is your all-in-one platform for content protection, copyright management, and creator monetization.<br /><br />
-              Join thousands of creators who trust us to protect and grow their digital content. <br /><br />
-              AI-powered copyright monitoring, instant takedowns, analytics, and more—all in one place. <b>Your content. Your power.</b>
+      {/* Professional Demo Modal */}
+      {showDemo && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+          <div className="relative w-full max-w-5xl bg-[#1a223f] rounded-3xl overflow-hidden border border-blue-500/30 shadow-2xl flex flex-col md:flex-row max-h-[90vh]">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowDemo(false)}
+              className="absolute top-4 right-4 z-[110] w-10 h-10 rounded-full bg-black/50 flex items-center justify-center text-white hover:bg-red-500 transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            {/* Content Display (Mockups Carousel) */}
+            <div className="md:w-2/3 bg-black flex items-center justify-center overflow-hidden">
+              {/* Note: In a real app, these paths would be static or from public/ */}
+              <div className="relative w-full h-full min-h-[300px] flex items-center justify-center">
+                <img
+                  src="/creator_shield_dashboard_mockup.png"
+                  alt="Creator Shield Dashboard"
+                  className="w-full h-full object-cover animate-pulse-slow"
+                  onError={(e) => {
+                    // Fallback if images not yet in public
+                    (e.target as any).src = "https://images.unsplash.com/photo-1551288049-bbbda546697a?auto=format&fit=crop&q=80&w=2070";
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
+                  <span className="text-blue-400 font-bold tracking-widest text-sm mb-2 uppercase">Feature Highlight</span>
+                  <h3 className="text-2xl font-bold text-white">AI Real-time Monitoring</h3>
+                </div>
+              </div>
             </div>
-            <button 
-              onClick={() => { setShowDialog(false); window.location.href = '/plans'; }} 
-              className="w-full bg-gradient-to-r from-blue-500 to-light-green-500 hover:from-blue-600 hover:to-light-green-600 text-white font-bold py-3 sm:py-4 px-8 sm:px-16 rounded-full text-lg sm:text-xl md:text-2xl shadow-lg transition-transform transform hover:scale-105 touch-target"
-            >
-              Continue to Plans
-            </button>
-            <button 
-              onClick={() => setShowDialog(false)} 
-              className="block mx-auto mt-4 sm:mt-6 text-gray-400 hover:text-white text-sm sm:text-base touch-target py-2"
-            >
-              Cancel
-            </button>
+
+            {/* Narration & Info Section */}
+            <div className="md:w-1/3 p-8 flex flex-col justify-between border-l border-blue-900/30">
+              <div>
+                <h2 className="text-2xl font-extrabold text-white mb-4">Something Unique is Here.</h2>
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">1</div>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Creator Shield represents a new era for creators. We don't just find copies; we protect your digital existence.
+                    </p>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0">2</div>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Our AI engine works 24/7 across YouTube, scaning millions of videos to ensure your work stays YOURS.
+                    </p>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 shrink-0">3</div>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      One-click DMCA takedowns and automated claims. Less time on legal, more time on creating.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 space-y-4">
+                <p className="text-pink-400 font-semibold italic text-sm">"We are here for you, from your first subscriber to your first billion views."</p>
+                <button
+                  onClick={() => { setShowDemo(false); window.location.href = '/auth/register'; }}
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-4 rounded-xl shadow-lg hover:scale-105 transition-transform"
+                >
+                  Start Your 3-Day Free Trial
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
 
       {/* What is CreatorShield? - Responsive */}
-      <section ref={whatRef} className={`max-w-5xl mx-auto section-padding px-4 sm:px-6 md:px-8 text-left transition-all duration-700 ${whatVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+      <section id="what-is-cs" ref={whatRef} className={`max-w-5xl mx-auto section-padding px-4 sm:px-6 md:px-8 text-left transition-all duration-700 ${whatVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <div className="bg-[#232946]/80 rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 md:p-10 lg:p-14 border border-blue-700">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-blue-300">What is CreatorShield?</h2>
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-2 leading-relaxed">
-            CreatorShield is your trusted partner for content protection, copyright management, and creator monetization.
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-blue-300 uppercase tracking-tight">Your Digital Content, Shielded.</h2>
+          <p className="text-xl sm:text-2xl text-white mb-6 leading-relaxed font-semibold">
+            CreatorShield is not just a tool; it's your personal legal and security team.
           </p>
-          <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-            We empower creators to focus on what they do best—creating—while we handle the rest.
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-300">
+            <div>
+              <h4 className="text-blue-200 font-bold mb-2">Automated Protection</h4>
+              <p className="text-sm leading-relaxed">Our AI scans major video platforms every hour. We detect re-uploads, remixes, and unauthorized translations within minutes of them going live.</p>
+            </div>
+            <div>
+              <h4 className="text-blue-200 font-bold mb-2">Copyright Management</h4>
+              <p className="text-sm leading-relaxed">Manage claims, monetize re-uploads, or issue takedowns directly from our dashboard. We handle the paperwork so you can handle the filming.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -260,102 +318,76 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-center mb-6 sm:mb-8">
           {[
             {
-            name: "Free Trial",
-            price: "$0",
-              desc: "7 days access to all features",
+              name: "Free Trial",
+              price: "$0",
+              desc: "3 days access to all features",
               color: "purple",
               icon: <FaCrown className="text-4xl text-purple-400 mb-4" />,
-              duration: "7 Days",
+              duration: "3 Days",
               responseTime: "24-48h",
               features: [
-                "Unlimited YouTube Channels",
-                "Unlimited video monitoring",
-                "Unlimited violation detection",
-                "Unlimited DMCA requests",
-                "Advanced analytics & reports",
-                "Multi-platform monitoring",
+                "1 YouTube Channel",
+                "3 Videos monitoring",
+                "5 Violation detections",
+                "Advanced AI protection",
                 "Real-time alerts",
                 "Email templates",
                 "Violation history",
-                "Custom branding",
-                "API access",
-                "Legal consultation",
-                "Bulk operations",
-                "Predictive analytics",
-                "Priority queue processing",
-                "Custom integrations",
-                "Team management",
-                "Advanced AI protection"
+                "Growth analytics",
+                "Smart automation",
+                "Privacy & Security"
               ],
               highlight: "Perfect for testing all features"
             },
             {
-            name: "Monthly",
-            price: "$70",
-            desc: "per month",
+              name: "Monthly",
+              price: "$70",
+              desc: "per month",
               color: "blue",
               icon: <FaGem className="text-4xl text-blue-400 mb-4" />,
               duration: "1 Month",
               responseTime: "7h",
               features: [
-                "Unlimited YouTube Channels",
-                "Unlimited video monitoring",
-                "Unlimited violation detection",
-                "Unlimited DMCA requests",
-                "Advanced analytics & reports",
-                "Multi-platform monitoring",
-                "Real-time alerts",
-                "Email templates",
-                "Violation history",
-                "Custom branding",
-                "API access",
-                "Legal consultation",
-                "Bulk operations",
-                "Predictive analytics",
+                "3 YouTube Channels",
+                "50 Videos monitoring",
+                "100 Violation detections",
+                "10 DMCA requests",
+                "Advanced AI protection",
                 "Priority queue processing",
-                "Custom integrations",
-                "Team management",
-                "Advanced AI protection"
+                "Real-time alerts",
+                "Violation history",
+                "Growth analytics",
+                "Priority support"
               ],
               highlight: "Most popular choice"
             },
             {
-            name: "Yearly",
-            price: "$500",
-            desc: "per year",
+              name: "Yearly",
+              price: "$500",
+              desc: "per year",
               color: "green",
               icon: <FaRocket className="text-4xl text-green-400 mb-4" />,
               duration: "1 Year",
               responseTime: "7h",
               features: [
-                "Unlimited YouTube Channels",
-                "Unlimited video monitoring",
-                "Unlimited violation detection",
-                "Unlimited DMCA requests",
-                "Advanced analytics & reports",
-                "Multi-platform monitoring",
-                "Real-time alerts",
-                "Email templates",
-                "Violation history",
-                "Custom branding",
-                "API access",
-                "Legal consultation",
-                "Bulk operations",
+                "10 YouTube Channels",
+                "500 Videos monitoring",
+                "1000 Violation detections",
+                "100 DMCA requests",
+                "Advanced AI protection",
+                "Dedicated account manager",
                 "Predictive analytics",
-                "Priority queue processing",
                 "Custom integrations",
                 "Team management",
-                "Advanced AI protection",
-                "Dedicated account manager"
+                "Priority support"
               ],
               highlight: "Best value for long-term"
             }
           ].map((plan, i) => (
             <div
               key={i}
-              className={`relative bg-gray-800 border border-gray-600 rounded-2xl p-6 flex flex-col items-center min-w-[280px] shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 animate-fade-in-up delay-${i * 100} ${
-                plan.name === "Monthly" ? "ring-2 ring-blue-500 bg-blue-900" : ""
-              }`}
+              className={`relative bg-gray-800 border border-gray-600 rounded-2xl p-6 flex flex-col items-center min-w-[280px] shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 animate-fade-in-up delay-${i * 100} ${plan.name === "Monthly" ? "ring-2 ring-blue-500 bg-blue-900" : ""
+                }`}
             >
               {/* Popular Badge */}
               {plan.name === "Monthly" && (
@@ -365,29 +397,29 @@ export default function Home() {
                   </span>
                 </div>
               )}
-              
-              {plan.icon}
-                              <div className="text-2xl font-bold mb-2 text-white">{plan.name}</div>
-                <div className="text-3xl font-extrabold mb-1 text-blue-400">{plan.price}</div>
-                <div className="mb-3 text-gray-300 text-sm">{plan.desc}</div>
-              
-              {/* Duration & Response Time */}
-                              <div className="flex justify-center space-x-4 mb-4">
-                  <div className="flex items-center text-xs text-gray-300">
-                    <FaCalendar className="mr-1 text-blue-400" />
-                    {plan.duration}
-                  </div>
-                  <div className="flex items-center text-xs text-gray-300">
-                    <FaClock className="mr-1 text-green-400" />
-                    {plan.responseTime}
-                  </div>
-                </div>
 
-                {/* Highlight */}
-                <div className="bg-blue-500 rounded-lg p-2 mb-4 w-full">
-                  <p className="text-white text-xs font-medium">{plan.highlight}</p>
+              {plan.icon}
+              <div className="text-2xl font-bold mb-2 text-white">{plan.name}</div>
+              <div className="text-3xl font-extrabold mb-1 text-blue-400">{plan.price}</div>
+              <div className="mb-3 text-gray-300 text-sm">{plan.desc}</div>
+
+              {/* Duration & Response Time */}
+              <div className="flex justify-center space-x-4 mb-4">
+                <div className="flex items-center text-xs text-gray-300">
+                  <FaCalendar className="mr-1 text-blue-400" />
+                  {plan.duration}
                 </div>
-              
+                <div className="flex items-center text-xs text-gray-300">
+                  <FaClock className="mr-1 text-green-400" />
+                  {plan.responseTime}
+                </div>
+              </div>
+
+              {/* Highlight */}
+              <div className="bg-blue-500 rounded-lg p-2 mb-4 w-full">
+                <p className="text-white text-xs font-medium">{plan.highlight}</p>
+              </div>
+
               {/* Features - Show only first 3 */}
               <div className="mb-4 w-full">
                 <h4 className="text-xs font-semibold text-green-400 mb-2">✅ All Features Included</h4>
@@ -400,7 +432,7 @@ export default function Home() {
                   ))}
                   <li className="text-blue-400 text-xs font-medium">
                     +{plan.features.length - 3} more features
-                    </li>
+                  </li>
                 </ul>
               </div>
 
@@ -431,29 +463,24 @@ export default function Home() {
       {/* Collaborators */}
       <section ref={collabRef} className={`max-w-6xl mx-auto py-16 px-8 text-center transition-all duration-700 ${collabVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <h2 className="text-3xl font-bold mb-10 text-yellow-200">Our Collaborators</h2>
-        <div className="flex flex-wrap gap-12 justify-center items-center">
+        <div className="flex flex-wrap gap-12 justify-center items-center mb-16">
           {/* YouTube */}
-          <div className="bg-white/10 rounded-xl px-8 py-6 flex items-center gap-3 shadow">
-            <svg className="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          <div className="bg-white/10 rounded-xl px-12 py-8 flex items-center gap-4 shadow-xl border border-red-500/20 hover:border-red-500/50 transition-all duration-300">
+            <svg className="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
             </svg>
-            <span className="text-2xl font-semibold text-white">YouTube</span>
+            <span className="text-3xl font-bold text-white">YouTube</span>
           </div>
-          
+        </div>
+
+        <h3 className="text-xl font-semibold mb-8 text-blue-300/60 uppercase tracking-widest">Upcoming Integrations</h3>
+        <div className="flex flex-wrap gap-12 justify-center items-center opacity-60">
           {/* Instagram */}
-          <div className="bg-white/10 rounded-xl px-8 py-6 flex items-center gap-3 shadow">
+          <div className="bg-white/5 rounded-xl px-8 py-6 flex items-center gap-3 border border-pink-500/10 transition-all duration-300 grayscale hover:grayscale-0">
             <svg className="w-8 h-8 text-pink-500" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
             </svg>
             <span className="text-2xl font-semibold text-white">Instagram</span>
-          </div>
-          
-          {/* TikTok */}
-          <div className="bg-white/10 rounded-xl px-8 py-6 flex items-center gap-3 shadow">
-            <svg className="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.69-1.35 3.95-.5.84-1.31 1.5-2.15 2.06-1.31.83-2.72 1.31-4.24 1.35-1.59.05-3.08-.31-4.46-.87-1.41-.58-2.53-1.5-3.41-2.72-.88-1.22-1.36-2.62-1.42-4.12-.05-1.65.28-3.15 1.04-4.55.76-1.4 1.83-2.51 3.13-3.34 1.3-.83 2.76-1.3 4.35-1.4.01-.01.01-.01.02-.01v4.03c-.01.01-.02.01-.03.01-.99.01-1.89.35-2.68.87-.79.52-1.42 1.21-1.89 2.03-.47.82-.71 1.72-.71 2.69 0 .97.24 1.87.71 2.69.47.82 1.1 1.51 1.89 2.03.79.52 1.69.86 2.68.87.99.01 1.89-.35 2.68-.87.79-.52 1.42-1.21 1.89-2.03.47-.82.71-1.72.71-2.69 0-.97-.24-1.87-.71-2.69-.47-.82-1.1-1.51-1.89-2.03-.79-.52-1.69-.86-2.68-.87v-4.03c1.31.02 2.61.01 3.91.02z"/>
-            </svg>
-            <span className="text-2xl font-semibold text-white">TikTok</span>
           </div>
         </div>
       </section>
@@ -464,7 +491,7 @@ export default function Home() {
           <h2 className="text-4xl font-bold mb-4 text-blue-300">Frequently Asked Questions</h2>
           <p className="text-xl text-gray-300">Everything you need to know about CreatorShield</p>
         </div>
-        
+
         <div className="space-y-6">
           {/* First Row - 2 Questions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -485,7 +512,7 @@ export default function Home() {
             <div className="bg-white/10 backdrop-blur-lg rounded-xl p-8 border border-green-500/30 hover:border-green-400/50 transition-all duration-300 cursor-pointer group">
               <h3 className="text-xl font-bold mb-4 text-white">What platforms do you monitor?</h3>
               <p className="text-gray-300 mb-4">
-                We currently monitor YouTube, Instagram, TikTok, and other major social media platforms. Our system automatically scans for reuploads, reposts, and unauthorized use of your original content across these platforms.
+                We currently specialize in YouTube monitoring. Our system automatically scans for reuploads, clips, and unauthorized use of your original content across YouTube.
               </p>
               <Link href="/features/platforms" className="flex items-center text-green-300 text-sm group-hover:text-green-200 transition-colors">
                 <span>View all supported platforms</span>
@@ -512,7 +539,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        
+
         {/* View All FAQs Link */}
         <div className="text-center mt-12">
           <Link href="/faq" className="inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 transition-colors group">
@@ -524,94 +551,84 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact Support */}
-      <section className="max-w-6xl mx-auto py-20 px-8">
-        <div className="text-center">
-          <div className="bg-blue-600/20 backdrop-blur-lg rounded-xl p-8 border border-blue-400/30">
-            <h3 className="text-2xl font-bold mb-4 text-white">Still have questions?</h3>
-            <p className="text-gray-200 mb-6">Our creator support team is here to help you 24/7</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="mailto:support@creatorshield.com" className="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
-                📧 Email Support
-              </a>
-              <WhatsAppButton 
-                className="bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition-colors"
-                customMessage="I need help with CreatorShield"
-              >
-                Live Chat (WhatsApp)
-              </WhatsAppButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="max-w-6xl mx-auto py-20 px-8">
-        <div className="text-center">
-          <div className="bg-green-600/20 backdrop-blur-lg rounded-xl p-8 border border-green-400/30">
-            <h2 className="text-2xl font-bold mb-4 text-white">Ready to protect your content?</h2>
-            <p className="text-gray-200 mb-6">Join thousands of creators who trust CreatorShield</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/auth/register" className="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors">
-                Start Free Trial
-              </Link>
-              <Link href="/plans" className="bg-green-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-700 transition-colors">
-                View Plans
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
-      <footer className="mt-auto py-10 bg-[#1a223f]/90 border-t border-gray-700">
-        <div className="max-w-6xl mx-auto px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <footer className="mt-auto py-16 bg-gradient-to-b from-[#1a223f] to-[#14192d] border-t border-blue-900/40">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {/* Company Info */}
-            <div className="col-span-1 md:col-span-2">
-              <h3 className="text-2xl font-bold text-blue-300 mb-4">CreatorShield</h3>
-              <p className="text-gray-300 mb-4">
-                Protecting creators worldwide with advanced AI-powered content protection and copyright management.
+            <div className="lg:col-span-1">
+              <h3 className="text-3xl font-extrabold text-white mb-6 tracking-tight">
+                Creator<span className="text-blue-400">Shield</span>
+              </h3>
+              <p className="text-gray-400 leading-relaxed mb-8 text-lg">
+                The most advanced AI platform for creators to protect their digital legacy and maximize content value.
               </p>
-              <div className="flex space-x-4">
-                <a href="#" className="text-gray-400 hover:text-blue-300 transition-colors">Twitter</a>
-                <a href="#" className="text-gray-400 hover:text-blue-300 transition-colors">LinkedIn</a>
-                <a href="#" className="text-gray-400 hover:text-blue-300 transition-colors">YouTube</a>
+              <div className="flex space-x-6">
+                <a href="https://youtube.com/@creatorshield" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-blue-600/10 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-all duration-300">
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                </a>
               </div>
             </div>
-            
+
             {/* Quick Links */}
             <div>
-              <h4 className="text-lg font-semibold text-white mb-4">Quick Links</h4>
-              <ul className="space-y-2">
-                <li><Link href="/plans" className="text-gray-300 hover:text-blue-300 transition-colors">Plans</Link></li>
-                <li><Link href="/faq" className="text-gray-300 hover:text-blue-300 transition-colors">FAQ</Link></li>
-                <li><Link href="/auth/login" className="text-gray-300 hover:text-blue-300 transition-colors">Login</Link></li>
-                <li><Link href="/auth/register" className="text-gray-300 hover:text-blue-300 transition-colors">Register</Link></li>
+              <h4 className="text-xl font-bold text-white mb-6">Product</h4>
+              <ul className="space-y-4">
+                <li><Link href="/plans" className="text-gray-400 hover:text-blue-400 transition-colors text-base font-medium">Pricing Plans</Link></li>
+                <li><Link href="/faq" className="text-gray-400 hover:text-blue-400 transition-colors text-base font-medium">Support Center</Link></li>
+                <li><Link href="/auth/login" className="text-gray-400 hover:text-blue-400 transition-colors text-base font-medium">Creator Login</Link></li>
+                <li><Link href="/auth/register" className="text-gray-400 hover:text-blue-400 transition-colors text-base font-medium">Get Started</Link></li>
               </ul>
             </div>
-            
-            {/* Support */}
-            <div>
-              <h4 className="text-lg font-semibold text-white mb-4">Support</h4>
-              <ul className="space-y-2">
-                <li><a href="mailto:support@creatorshield.com" className="text-gray-300 hover:text-blue-300 transition-colors">Email Support</a></li>
-                <li><WhatsAppLink className="text-gray-300 hover:text-blue-300 transition-colors">
-                  WhatsApp Support
-                </WhatsAppLink></li>
-                <li><a href="/help" className="text-gray-300 hover:text-blue-300 transition-colors">Help Center</a></li>
-                <li><Link href="/contacts" className="text-gray-300 hover:text-blue-300 transition-colors">Contact Us</Link></li>
-              </ul>
+
+            {/* Help & Support */}
+            <div className="lg:col-span-2">
+              <h4 className="text-xl font-bold text-white mb-6">Help & Support</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div className="bg-white/5 p-6 rounded-2xl border border-white/5 hover:border-blue-500/20 transition-all duration-300">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <span className="font-bold text-white">Email Us</span>
+                  </div>
+                  <a href="mailto:support@creatorshield.com" className="text-gray-400 hover:text-blue-400 transition-colors block text-sm">support@creatorshield.com</a>
+                </div>
+
+                <div className="bg-white/5 p-6 rounded-2xl border border-white/5 hover:border-green-500/20 transition-all duration-300">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400">
+                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    </div>
+                    <span className="font-bold text-white">Contact No.</span>
+                  </div>
+                  <a href="tel:+919876543210" className="text-gray-400 hover:text-green-400 transition-colors block text-sm">+91 98765 43210</a>
+                </div>
+              </div>
             </div>
           </div>
-          
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-            <Link href="/legal/rights" className="text-gray-400 hover:text-blue-300 transition-colors">
-        &copy; {new Date().getFullYear()} CreatorShield. All rights reserved.
-            </Link>
+
+          <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-gray-500 text-sm">
+              &copy; {new Date().getFullYear()} CreatorShield. All rights reserved.
+            </p>
+            <div className="flex gap-8">
+              <Link href="/legal/privacy" className="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+              <Link href="/legal/terms" className="text-gray-500 hover:text-white text-sm transition-colors">Terms of Service</Link>
+              <button onClick={() => setShowCookieSettings(true)} className="text-gray-500 hover:text-white text-sm transition-colors">Cookie Settings</button>
+            </div>
           </div>
         </div>
       </footer>
+
+      {/* Cookie Settings Dialog */}
+      <CookieSettingsDialog open={showCookieSettings} onOpenChange={setShowCookieSettings} />
     </div>
   );
 }

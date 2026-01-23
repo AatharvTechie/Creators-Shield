@@ -2,19 +2,20 @@
 'use client';
 
 import { useDashboardData } from '../dashboard-context';
+import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { AdvancedLoader, DataLoader } from '@/components/ui/advanced-loader';
+import { Skeleton } from '@/components/ui/skeleton';
 
 import { Progress } from '@/components/ui/progress';
-import { 
-  Shield, 
-  AlertTriangle, 
-  CheckCircle, 
-  Clock, 
-  BarChart3, 
-  Users, 
+import {
+  Shield,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  BarChart3,
+  Users,
   Zap,
   Crown,
   Lock,
@@ -25,7 +26,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { formatNumber } from '@/lib/auth-utils';
 
 interface YouTubeData {
@@ -38,117 +39,100 @@ interface YouTubeData {
 }
 
 export default function OverviewPage() {
-  const { user, usageStats, planFeatures, platformStatus, loading } = useDashboardData();
-  const [youtubeData, setYoutubeData] = useState<YouTubeData | null>(null);
-  const [loadingYouTube, setLoadingYouTube] = useState(false);
-  
+  const { user, usageStats, analytics, planFeatures, platformStatus, loading, refresh } = useDashboardData();
+  const searchParams = useSearchParams();
+
   const hasYouTubeChannel = user?.youtubeChannel && user.youtubeChannel.id;
   const activePlatform = platformStatus?.activePlatform;
 
-  // Fetch YouTube data when channel is available
+  // If coming back from integrations with connection, refresh dashboard data
+  const hasRefreshedRef = useRef(false);
+
   useEffect(() => {
-    const fetchYouTubeData = async () => {
-      if (!hasYouTubeChannel || !user?.email) return;
-      
-      // Check if data is already loaded
-      if (youtubeData && !loadingYouTube) {
-        console.log('✅ YouTube data already loaded, skipping fetch');
-        return;
-      }
-      
-      setLoadingYouTube(true);
-      try {
-        const channelId = user.youtubeChannel?.id || user.youtubeChannelId;
-        if (!channelId) return;
+    if (searchParams && searchParams.get('from') === 'integrations' && !hasRefreshedRef.current) {
+      refresh();
+      hasRefreshedRef.current = true;
 
-                 const token = localStorage.getItem('creator_jwt');
-         const response = await fetch(`/api/dashboard/data?email=${encodeURIComponent(user.email)}`, {
-           headers: {
-             'Authorization': `Bearer ${token}`,
-             'Content-Type': 'application/json'
-           }
-         });
-        if (response.ok) {
-          const data = await response.json();
-          if (data.analytics) {
-            setYoutubeData({
-              subscribers: data.analytics.subscribers,
-              views: data.analytics.views,
-              mostViewedVideo: {
-                title: data.analytics.mostViewedVideo?.title || 'N/A',
-                views: typeof data.analytics.mostViewedVideo?.views === 'number' 
-                  ? data.analytics.mostViewedVideo.views 
-                  : 0
-              }
-            });
-          }
-        }
-             } catch (error) {
-         console.error('Error fetching YouTube data:', error);
-       } finally {
-         setLoadingYouTube(false);
-       }
-       
-       console.log('YouTube data fetch completed. Data:', youtubeData);
-    };
+      // Clean up the URL to prevent refresh on reload
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, newUrl);
+    }
+  }, [searchParams, refresh]);
 
-    fetchYouTubeData();
-  }, [hasYouTubeChannel, user?.email, user?.youtubeChannel?.id, user?.youtubeChannelId, youtubeData, loadingYouTube]);
-  
+  // Map analytics to the shape we need, or just use it directly
+  const youtubeData: YouTubeData | null = analytics ? {
+    subscribers: analytics.subscribers || 0,
+    views: analytics.views || 0,
+    mostViewedVideo: {
+      title: analytics.mostViewedVideo?.title || 'N/A',
+      views: typeof analytics.mostViewedVideo?.views === 'number'
+        ? analytics.mostViewedVideo.views
+        : 0
+    }
+  } : null;
+
+  const loadingYouTube = loading; // It's part of the main loading now
+
   if (loading || !user) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <DataLoader 
-          size="lg"
-          text="Loading your dashboard..."
-          subtext="Preparing your workspace and data"
-          showProgress={true}
-          progress={75}
-        />
+      <div className="space-y-6 animate-in fade-in duration-500">
+        <div className="flex justify-between items-center">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-48" />
+            <Skeleton className="h-4 w-32" />
+          </div>
+          <Skeleton className="h-10 w-24 rounded-lg" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
+        </div>
       </div>
     );
-}
+  }
 
   const userPlan = user.plan || 'free';
   const limits = planFeatures.checkUsageLimits();
   const upgradeSuggestion = planFeatures.getUpgradeSuggestion();
 
   // Calculate usage percentages
-  const youtubeChannelUsage = planFeatures.isUnlimited('maxYouTubeChannels') ? 0 : 
+  const youtubeChannelUsage = planFeatures.isUnlimited('maxYouTubeChannels') ? 0 :
     (usageStats.youtubeChannels / planFeatures.getFeatureLimit('maxYouTubeChannels')) * 100;
-  
-  const videoUsage = planFeatures.isUnlimited('maxVideosToMonitor') ? 0 : 
+
+  const videoUsage = planFeatures.isUnlimited('maxVideosToMonitor') ? 0 :
     (usageStats.videosMonitored / planFeatures.getFeatureLimit('maxVideosToMonitor')) * 100;
-  
-  const violationUsage = planFeatures.isUnlimited('maxViolationDetections') ? 0 : 
+
+  const violationUsage = planFeatures.isUnlimited('maxViolationDetections') ? 0 :
     (usageStats.violationDetections / planFeatures.getFeatureLimit('maxViolationDetections')) * 100;
-  
-  const dmcaUsage = planFeatures.isUnlimited('maxDmcaRequests') ? 0 : 
+
+  const dmcaUsage = planFeatures.isUnlimited('maxDmcaRequests') ? 0 :
     (usageStats.dmcaRequests / planFeatures.getFeatureLimit('maxDmcaRequests')) * 100;
 
-    return (
+  return (
     <div className="space-y-6">
-             {/* Header */}
-       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lg:gap-4">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lg:gap-4">
         <div>
           <h1 className="text-lg sm:text-xl font-semibold text-white">Dashboard Overview</h1>
           <p className="text-xs text-gray-400">Welcome back, {user.name || user.email}</p>
         </div>
         <div className="flex items-center gap-2">
-                     <Badge variant={userPlan === 'yearly' ? 'default' : userPlan === 'monthly' ? 'secondary' : 'outline'} className="text-xs px-2 py-1">
-             {userPlan === 'free' && <Crown className="w-2 h-2 mr-1" />}
-             {userPlan === 'monthly' && <BarChart3 className="w-2 h-2 mr-1" />}
-             {userPlan === 'yearly' && <Zap className="w-2 h-2 mr-1" />}
-             <span className="hidden sm:inline text-xs">{userPlan.charAt(0).toUpperCase() + userPlan.slice(1)} Plan</span>
-             <span className="sm:hidden text-xs">{userPlan.charAt(0).toUpperCase() + userPlan.slice(1)}</span>
-           </Badge>
-           <Link href="/plans">
-             <Button variant="outline" size="sm" className="text-xs px-2 py-1">
-               <span className="hidden sm:inline">Upgrade</span>
-               <span className="sm:hidden">Up</span>
-               <ArrowUpRight className="w-2 h-2 ml-1" />
-             </Button>
-           </Link>
+          <Badge variant={userPlan === 'yearly' ? 'default' : userPlan === 'monthly' ? 'secondary' : 'outline'} className="text-xs px-2 py-1">
+            {userPlan === 'free' && <Crown className="w-2 h-2 mr-1" />}
+            {userPlan === 'monthly' && <BarChart3 className="w-2 h-2 mr-1" />}
+            {userPlan === 'yearly' && <Zap className="w-2 h-2 mr-1" />}
+            <span className="hidden sm:inline text-xs">{userPlan.charAt(0).toUpperCase() + userPlan.slice(1)} Plan</span>
+            <span className="sm:hidden text-xs">{userPlan.charAt(0).toUpperCase() + userPlan.slice(1)}</span>
+          </Badge>
+          <Link href="/plans">
+            <Button variant="outline" size="sm" className="text-xs px-2 py-1">
+              <span className="hidden sm:inline">Upgrade</span>
+              <span className="sm:hidden">Up</span>
+              <ArrowUpRight className="w-2 h-2 ml-1" />
+            </Button>
+          </Link>
         </div>
       </div>
 
@@ -169,11 +153,11 @@ export default function OverviewPage() {
               </Button>
             </Link>
           </CardContent>
-      </Card>
+        </Card>
       )}
 
       {/* Platform Stats - Show real data when connected (3 cards) */}
-      {activePlatform ? (
+      {activePlatform || hasYouTubeChannel ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
           {/* Primary Metric */}
           <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
@@ -187,7 +171,7 @@ export default function OverviewPage() {
               <div className="text-lg font-semibold text-white">
                 {loadingYouTube ? (
                   <div className="animate-pulse bg-gray-600 h-5 w-14 rounded"></div>
-                ) : activePlatform === 'youtube' && youtubeData ? 
+                ) : activePlatform === 'youtube' && youtubeData ?
                   (youtubeData.subscribers === 0 ? (
                     <div className="flex items-center gap-2">
                       <span className="text-yellow-400">API Quota Exceeded</span>
@@ -195,10 +179,10 @@ export default function OverviewPage() {
                         Limited
                       </Badge>
                     </div>
-                  ) : formatNumber(youtubeData.subscribers)) : 
-                  activePlatform === 'instagram' && platformStatus?.platforms?.find(p => p.platform === 'instagram')?.data?.followers ?
-                  formatNumber(platformStatus.platforms.find(p => p.platform === 'instagram').data.followers) :
-                  'N/A'
+                  ) : formatNumber(youtubeData.subscribers)) :
+                  activePlatform === 'instagram' && platformStatus?.platforms?.find((p: { platform: string; data?: any }) => p.platform === 'instagram')?.data?.followers ?
+                    formatNumber(platformStatus.platforms.find((p: { platform: string; data?: any }) => p.platform === 'instagram').data.followers) :
+                    'N/A'
                 }
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
@@ -207,9 +191,9 @@ export default function OverviewPage() {
             </CardContent>
           </Card>
 
-                     {/* Secondary Metric */}
-           <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+          {/* Secondary Metric */}
+          <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-xs font-medium text-gray-300">
                 {activePlatform === 'youtube' ? 'Total Views' : activePlatform === 'instagram' ? 'Total Posts' : 'Total Views'}
               </CardTitle>
@@ -219,11 +203,11 @@ export default function OverviewPage() {
               <div className="text-lg font-semibold text-white">
                 {loadingYouTube ? (
                   <div className="animate-pulse bg-gray-600 h-5 w-14 rounded"></div>
-                ) : activePlatform === 'youtube' && youtubeData ? 
-                  formatNumber(youtubeData.views) : 
+                ) : activePlatform === 'youtube' && youtubeData ?
+                  formatNumber(youtubeData.views) :
                   activePlatform === 'instagram' && platformStatus?.platforms?.find((p: any) => p.platform === 'instagram')?.data?.posts ?
-                  formatNumber(platformStatus.platforms.find((p: any) => p.platform === 'instagram')?.data?.posts) :
-                  'N/A'
+                    formatNumber(platformStatus.platforms.find((p: any) => p.platform === 'instagram')?.data?.posts) :
+                    'N/A'
                 }
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
@@ -232,9 +216,9 @@ export default function OverviewPage() {
             </CardContent>
           </Card>
 
-                     {/* Third Metric */}
-           <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+          {/* Third Metric */}
+          <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-xs font-medium text-gray-300">
                 {activePlatform === 'youtube' ? 'Most Viewed Video' : activePlatform === 'instagram' ? 'Most Liked Post' : 'Most Viewed Video'}
               </CardTitle>
@@ -244,20 +228,20 @@ export default function OverviewPage() {
               <div className="text-xs font-medium text-white truncate">
                 {loadingYouTube ? (
                   <div className="animate-pulse bg-gray-600 h-3 w-20 rounded"></div>
-                ) : activePlatform === 'youtube' && youtubeData ? 
-                  youtubeData.mostViewedVideo.title : 
+                ) : activePlatform === 'youtube' && youtubeData ?
+                  youtubeData.mostViewedVideo.title :
                   activePlatform === 'instagram' ? 'Instagram Post' :
-                  'N/A'
+                    'N/A'
                 }
               </div>
               <div className="text-xs text-gray-400 mt-0.5">
                 {loadingYouTube ? (
                   <div className="animate-pulse bg-gray-600 h-2.5 w-10 rounded"></div>
-                ) : activePlatform === 'youtube' && youtubeData ? 
-                  `${formatNumber(youtubeData.mostViewedVideo.views)} views` : 
+                ) : activePlatform === 'youtube' && youtubeData ?
+                  `${formatNumber(youtubeData.mostViewedVideo.views)} views` :
                   activePlatform === 'instagram' && platformStatus?.platforms?.find((p: any) => p.platform === 'instagram')?.data?.totalLikes ?
-                  `${formatNumber(platformStatus.platforms.find((p: any) => p.platform === 'instagram')?.data?.totalLikes)} likes` :
-                  'No data'
+                    `${formatNumber(platformStatus.platforms.find((p: any) => p.platform === 'instagram')?.data?.totalLikes)} likes` :
+                    'No data'
                 }
               </div>
             </CardContent>
@@ -285,11 +269,11 @@ export default function OverviewPage() {
         </Card>
       )}
 
-             {/* Creator Statistics (4 cards) */}
-       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-6">
-                 {/* Connected Channels */}
-         <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+      {/* Creator Statistics (4 cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-6">
+        {/* Connected Channels */}
+        <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-xs font-medium text-gray-300">Connected Channels</CardTitle>
             <Users className="h-3 w-3 text-blue-400" />
           </CardHeader>
@@ -299,9 +283,9 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-                 {/* Videos Monitored */}
-         <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+        {/* Videos Monitored */}
+        <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-xs font-medium text-gray-300">Videos Monitored</CardTitle>
             <BarChart3 className="h-3 w-3 text-green-400" />
           </CardHeader>
@@ -311,9 +295,9 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-                 {/* Violations Detected */}
-         <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+        {/* Violations Detected */}
+        <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-xs font-medium text-gray-300">Violations Detected</CardTitle>
             <AlertTriangle className="h-3 w-3 text-red-400" />
           </CardHeader>
@@ -323,18 +307,18 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-                                   {/* DMCA Reports */}
-          <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-             <CardTitle className="text-xs font-medium text-gray-300">DMCA Reports</CardTitle>
-             <FileText className="h-3 w-3 text-purple-400" />
-           </CardHeader>
-           <CardContent className="pt-0">
-             <div className="text-lg font-semibold text-white">{usageStats.dmcaRequests}</div>
-             <p className="text-xs text-gray-400 mt-0.5">Reports generated</p>
-           </CardContent>
-         </Card>
+        {/* DMCA Reports */}
+        <Card className="bg-white/5 border-gray-600/30 hover:bg-white/10 transition-colors duration-200 p-5">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <CardTitle className="text-xs font-medium text-gray-300">DMCA Reports</CardTitle>
+            <FileText className="h-3 w-3 text-purple-400" />
+          </CardHeader>
+          <CardContent className="pt-0">
+            <div className="text-lg font-semibold text-white">{usageStats.dmcaRequests}</div>
+            <p className="text-xs text-gray-400 mt-0.5">Reports generated</p>
+          </CardContent>
+        </Card>
       </div>
-                </div>
+    </div>
   );
 }

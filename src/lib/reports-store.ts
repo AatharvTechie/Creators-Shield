@@ -7,7 +7,7 @@ import Creator from '../models/Creator';
 import Strike from '../models/Strike';
 import Settings from '../models/Settings';
 import { sendAdminNotificationEmail } from './services/backend-services';
-import { noStore } from 'next/cache';
+import { unstable_noStore as noStore } from 'next/cache';
 
 // Define the Report interface (you can extend this if needed)
 export interface Report {

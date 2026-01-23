@@ -28,6 +28,7 @@ import { getReportsForUser } from "@/lib/reports-store";
 import { getUserById } from "@/lib/users-store";
 import { submitManualReportAction } from './actions';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ExternalLinkWarning } from "@/components/ui/external-link-warning";
 import jsPDF from 'jspdf';
 import { getAllContentForUser } from "@/lib/content-store";
 import { getViolationsForUser } from "@/lib/violations-store";
@@ -427,9 +428,9 @@ Sincerely,
                         <p>3. Use the "Copy for YouTube" button above to copy the DMCA notice text.</p>
                         <p>4. Paste the text into the appropriate fields in the form and submit.</p>
                         <Button variant="link" asChild className="p-0 h-auto">
-                            <a href="https://www.youtube.com/copyright_complaint_form" target="_blank" rel="noopener noreferrer">
+                            <ExternalLinkWarning url="https://www.youtube.com/copyright_complaint_form">
                                 Go to YouTube Copyright Form <LinkIcon className="ml-1 h-4 w-4" />
-                            </a>
+                            </ExternalLinkWarning>
                         </Button>
                     </AccordionContent>
                 </AccordionItem>
@@ -441,16 +442,16 @@ Sincerely,
                         <p>3. Select "I am the rights owner".</p>
                         <p>4. Fill out the form. You can copy and paste details from the template above.</p>
                         <Button variant="link" asChild className="p-0 h-auto">
-                           <a href="https://www.facebook.com/help/contact/1758255661104383" target="_blank" rel="noopener noreferrer">
+                           <ExternalLinkWarning url="https://www.facebook.com/help/contact/1758255661104383">
                                 Go to Meta Copyright Form <LinkIcon className="ml-1 h-4 w-4" />
-                            </a>
+                            </ExternalLinkWarning>
                         </Button>
                     </AccordionContent>
                 </AccordionItem>
                  <AccordionItem value="generic">
                     <AccordionTrigger>Generic Website (via Hosting Provider)</AccordionTrigger>
                     <AccordionContent className="space-y-2">
-                        <p>1. Find the website's hosting provider using a tool like <a href="https://www.whoishostingthis.com/" target="_blank" rel="noopener noreferrer" className="underline">WhoIsHostingThis</a>.</p>
+                        <p>1. Find the website's hosting provider using a tool like <ExternalLinkWarning url="https://www.whoishostingthis.com/" className="underline">WhoIsHostingThis</ExternalLinkWarning>.</p>
                         <p>2. Go to the hosting provider's website and find their "Contact Us" or "Abuse" page.</p>
                         <p>3. Export the DMCA notice above as a PDF and attach it to your email to their abuse/legal department.</p>
                         <p>4. Clearly state your issue in the email and reference the attached DMCA notice.</p>

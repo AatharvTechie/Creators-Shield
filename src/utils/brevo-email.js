@@ -203,4 +203,42 @@ export async function testBrevoConnection() {
   }
 }
 
+export async function sendInviteEmail({ to, name, inviteToken, inviter }) {
+  if (!process.env.BREVO_API_KEY) throw new Error('BREVO_API_KEY not set');
+  if (!process.env.SENDER_EMAIL) throw new Error('SENDER_EMAIL not set');
+  if (!to || !name || !inviteToken || !inviter) throw new Error('Missing invite email params');
+
+  const inviteLink = `${process.env.NEXT_PUBLIC_BASE_URL || 'https://yourdomain.com'}/accept-invite?token=${inviteToken}`;
+  const htmlContent = `
+    <h2>Hello ${name},</h2>
+    <p>${inviter} has invited you to join their team on CreatorShield.</p>
+    <p>Click the link below to accept the invite and join:</p>
+    <a href="${inviteLink}">${inviteLink}</a>
+    <p>If you did not expect this, you can ignore this email.</p>
+  `;
+
+  const emailData = {
+    sender: { name: "CreatorShield", email: process.env.SENDER_EMAIL },
+    to: [{ email: to, name }],
+    subject: "You're invited to join a team on CreatorShield",
+    htmlContent
+  };
+
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': process.env.BREVO_API_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(emailData)
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Brevo invite email failed: ${errorText}`);
+  }
+  return await response.json();
+}
+
 export default sendOTP; 

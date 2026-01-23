@@ -21,6 +21,19 @@ const creatorSchema = new mongoose.Schema({
     explanation: { type: String },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' }
   },
+  channelGuard: {
+    antiSpam: { type: Boolean, default: false },
+    copyrightAlerts: { type: Boolean, default: true },
+    realTimeProtection: { type: Boolean, default: false },
+    whitelist: [{ type: String }],
+    syncInterval: { type: String, default: 'daily' }
+  },
+  notificationPreferences: {
+    copyrightMatches: { type: Boolean, default: true },
+    weeklyReports: { type: Boolean, default: true },
+    promotionalEmails: { type: Boolean, default: false },
+    securityAlerts: { type: Boolean, default: true }
+  },
   createdAt: { type: Date, default: Date.now },
   twoFactorSecret: { type: String },
   twoFactorEnabled: { type: Boolean, default: false },

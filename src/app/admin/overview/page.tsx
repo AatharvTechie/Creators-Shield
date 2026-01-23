@@ -2,7 +2,8 @@
 'use client';
 
 import React from "react";
-import { Users, UserPlus, ScanSearch } from 'lucide-react';
+import { Users, ScanSearch } from 'lucide-react';
+import { Skeleton } from "@/components/ui/skeleton";
 
 function CountUp({ end, duration = 1.2, className = '' }: { end: number, duration?: number, className?: string }) {
   const [value, setValue] = React.useState(0);
@@ -46,7 +47,18 @@ export default function AdminOverviewPage() {
       });
   }, []);
 
-  if (loading) return <div className="p-8 text-center text-lg">Loading admin stats...</div>;
+  if (loading) {
+    return (
+      <div className="space-y-8 animate-in fade-in duration-500">
+        <Skeleton className="h-8 w-48 mb-6" />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-[150px] rounded-xl border-4 border-lightgrey" />
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (error) return <div className="p-8 text-center text-red-500">{error}</div>;
   if (!stats) return <div className="p-8 text-center text-red-500">No data available</div>;
 
@@ -59,7 +71,7 @@ export default function AdminOverviewPage() {
     {
       label: "New Signups (in 24h)",
       value: stats.newSignups,
-      icon: <UserPlus className="h-8 w-8 text-green-400" />,
+      icon: <Users className="h-8 w-8 text-green-400" />,
     },
     {
       label: "Total Scans",

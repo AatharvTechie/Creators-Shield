@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-this-in-production';
+const JWT_SECRET = process.env.JWT_SECRET || '';
 
 // Protected routes that require authentication
 const PROTECTED_ROUTES = [
@@ -31,53 +31,53 @@ const PUBLIC_ROUTES = [
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  
+
   console.log('🔒 Middleware checking:', pathname);
-  
+
   // Allow public routes
   if (PUBLIC_ROUTES.some(route => pathname.startsWith(route))) {
     console.log('✅ Public route, allowing access');
     return NextResponse.next();
   }
-  
+
   // Check if it's a protected route
   const isProtectedRoute = PROTECTED_ROUTES.some(route => pathname.startsWith(route));
-  
+
   if (!isProtectedRoute) {
     console.log('✅ Non-protected route, allowing access');
     return NextResponse.next();
   }
-  
+
   // For API routes, we need to check authentication
   if (pathname.startsWith('/api/')) {
     console.log('🔒 API route detected, checking authentication');
   }
-  
+
   console.log('🔒 Protected route detected, checking authentication');
-  
+
   // Get JWT token from cookies, headers, or localStorage (via custom header)
-  const token = req.cookies.get('creator_jwt')?.value || 
-                req.headers.get('authorization')?.replace('Bearer ', '') ||
-                req.cookies.get('admin_jwt')?.value ||
-                req.headers.get('x-auth-token');
-  
+  const token = req.cookies.get('creator_jwt')?.value ||
+    req.headers.get('authorization')?.replace('Bearer ', '') ||
+    req.cookies.get('admin_jwt')?.value ||
+    req.headers.get('x-auth-token');
+
   if (!token) {
     console.log('❌ No token found, redirecting to login');
     const loginUrl = new URL('/auth/login', req.url);
     loginUrl.searchParams.set('redirect', pathname);
     return NextResponse.redirect(loginUrl);
   }
-  
+
   try {
     // Verify JWT token
     const { payload } = await jwtVerify(token, new TextEncoder().encode(JWT_SECRET));
-    
+
     console.log('✅ Token verified for user:', {
       id: payload.id,
       email: payload.email,
       role: payload.role
     });
-    
+
     // Check if user is suspended or deactivated
     if (payload.role === 'creator') {
       // For creator routes, check if they have a plan (except for /plans route)
@@ -86,19 +86,19 @@ export async function middleware(req: NextRequest) {
         return NextResponse.redirect(new URL('/plans', req.url));
       }
     }
-    
+
     // Add user info to headers for use in components
     const requestHeaders = new Headers(req.headers);
     requestHeaders.set('x-user-id', payload.id as string);
     requestHeaders.set('x-user-email', payload.email as string);
     requestHeaders.set('x-user-role', payload.role as string);
-    
+
     return NextResponse.next({
       request: {
         headers: requestHeaders,
       },
     });
-    
+
   } catch (error) {
     console.log('❌ Invalid token:', error);
     const loginUrl = new URL('/auth/login', req.url);

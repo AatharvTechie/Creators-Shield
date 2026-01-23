@@ -8,23 +8,25 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { 
-  Youtube, 
-  Instagram, 
-  Music, 
-  CheckCircle, 
-  XCircle, 
-  Clock, 
+import {
+  Youtube,
+  Music,
+  CheckCircle,
+  XCircle,
+  Clock,
   AlertTriangle,
   ExternalLink,
   Settings,
-  MessageCircle,
+  MessageSquare,
   Hand,
   Sparkles,
   Info
 } from 'lucide-react';
 import { formatNumber } from '@/lib/auth-utils';
 import { useRouter } from 'next/navigation';
+import { useDashboardData } from '@/app/dashboard/dashboard-context';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ChannelSwitcher } from '@/components/dashboard/channel-switcher';
 
 interface PlatformData {
   platform: string;
@@ -48,52 +50,13 @@ export default function IntegrationsPage() {
   const [showDisableDialog, setShowDisableDialog] = useState(false);
   const [showComingSoonDialog, setShowComingSoonDialog] = useState(false);
   const router = useRouter();
+  const { setAutoConnecting, refresh, user } = useDashboardData();
 
   useEffect(() => {
     fetchPlatformStatus();
     cleanupInstagramConnections();
-    
-    // Handle OAuth callback results
-    const urlParams = new URLSearchParams(window.location.search);
-    const success = urlParams.get('success');
-    const error = urlParams.get('error');
-    
-    if (success === 'instagram_connected') {
-      alert('Instagram connected successfully!');
-      // Clean up URL
-      window.history.replaceState({}, document.title, window.location.pathname);
-    } else if (error) {
-      let errorMessage = 'Failed to connect Instagram';
-      switch (error) {
-        case 'user_denied':
-          errorMessage = 'Instagram connection was cancelled';
-          break;
-        case 'invalid_state':
-          errorMessage = 'Security validation failed';
-          break;
-        case 'no_code':
-          errorMessage = 'Authorization code not received';
-          break;
-        case 'token_exchange_failed':
-          errorMessage = 'Failed to get access token';
-          break;
-        case 'user_info_failed':
-          errorMessage = 'Failed to get user information';
-          break;
-        case 'no_user':
-          errorMessage = 'User session not found';
-          break;
-        case 'callback_failed':
-          errorMessage = 'Connection process failed';
-          break;
-        case 'config_missing':
-          errorMessage = 'Instagram configuration is missing. Please contact support.';
-          break;
-      }
-      alert(errorMessage);
-      // Clean up URL
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
+
+    // Instagram logic removed
   }, []);
 
   const cleanupInstagramConnections = async () => {
@@ -125,11 +88,11 @@ export default function IntegrationsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        // Filter out Instagram from connected platforms since it's coming soon
+        // Ensure only YouTube is shown
         if (data.data && data.data.platforms) {
-          data.data.platforms = data.data.platforms.filter((platform: any) => platform.platform !== 'instagram');
-          // Update active platform if it was Instagram
-          if (data.data.activePlatform === 'instagram') {
+          data.data.platforms = data.data.platforms.filter((platform: any) => platform.platform === 'youtube');
+
+          if (data.data.activePlatform !== 'youtube') {
             data.data.activePlatform = data.data.platforms.find((p: any) => p.status === 'connected')?.platform || null;
           }
         }
@@ -142,10 +105,36 @@ export default function IntegrationsPage() {
     }
   };
 
+  const getPlatformIcon = (platform: string) => {
+    switch (platform) {
+      case 'youtube':
+        return <Youtube className="w-8 h-8 text-red-500" />;
+      case 'tiktok':
+        return <Music className="w-8 h-8 text-black" />;
+      default:
+        return <Settings className="w-8 h-8 text-gray-500" />;
+    }
+  };
+
+  const getPlatformName = (platform: string) => {
+    switch (platform) {
+      case 'youtube':
+        return 'YouTube';
+      default:
+        return platform;
+    }
+  };
+
   const connectPlatform = async () => {
     if (!accountId.trim() && selectedPlatform !== 'instagram') return;
 
     setConnecting(true);
+    // indicate auto-connecting flow has started for dashboard
+    try {
+      setAutoConnecting?.(true);
+    } catch (e) {
+      // ignore if context not available
+    }
     try {
       const token = localStorage.getItem('creator_jwt');
       if (!token) return;
@@ -164,10 +153,21 @@ export default function IntegrationsPage() {
 
       if (response.ok) {
         await fetchPlatformStatus();
+        // trigger dashboard refresh to load connected channel data and show loader
+        try {
+          refresh();
+          setAutoConnecting?.(true);
+        } catch (e) {
+          // ignore
+        }
         setShowConnectDialog(false);
         setAccountId('');
         setSelectedPlatform('');
         alert(`${getPlatformName(selectedPlatform)} connected successfully!`);
+        // Navigate back to overview to trigger dashboard data reload
+        setTimeout(() => {
+          router.push('/dashboard/overview?from=integrations');
+        }, 1000);
       } else {
         const error = await response.json();
         alert(error.error || `Failed to connect ${getPlatformName(selectedPlatform)}`);
@@ -177,34 +177,6 @@ export default function IntegrationsPage() {
       alert(`Failed to connect ${getPlatformName(selectedPlatform)}`);
     } finally {
       setConnecting(false);
-    }
-  };
-
-
-
-  const getPlatformIcon = (platform: string) => {
-    switch (platform) {
-      case 'youtube':
-        return <Youtube className="w-8 h-8 text-red-500" />;
-      case 'instagram':
-        return <Instagram className="w-8 h-8 text-pink-500" />;
-      case 'tiktok':
-        return <Music className="w-8 h-8 text-black" />;
-      default:
-        return <Settings className="w-8 h-8 text-gray-500" />;
-    }
-  };
-
-  const getPlatformName = (platform: string) => {
-    switch (platform) {
-      case 'youtube':
-        return 'YouTube';
-      case 'instagram':
-        return 'Instagram';
-      case 'tiktok':
-        return 'TikTok';
-      default:
-        return platform;
     }
   };
 
@@ -223,10 +195,13 @@ export default function IntegrationsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-gray-500">Loading integrations...</p>
+      <div className="space-y-6 animate-in fade-in duration-500">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-4 w-full max-w-lg" />
+        </div>
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map(i => <Skeleton key={i} className="h-48 rounded-xl" />)}
         </div>
       </div>
     );
@@ -243,6 +218,53 @@ export default function IntegrationsPage() {
           <p className="text-gray-400 text-sm sm:text-base">Connect your social media platforms to start monitoring your content for copyright violations</p>
         </div>
       </div>
+
+      {/* Channel Switcher - for managing multiple YouTube channels */}
+      <ChannelSwitcher />
+
+      {/* Connect New Channel Button */}
+      {platformStatus?.platforms.some(p => p.status === 'connected' && p.platform === 'youtube') && (
+        <Card className="bg-blue-500/5 border-blue-500/30">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-white font-semibold mb-1">Connect Additional YouTube Channel</h3>
+                <p className="text-gray-400 text-sm">
+                  Your plan allows: <span className="text-blue-400 font-medium">
+                    {(() => {
+                      const userPlan = user?.plan || 'free';
+                      if (userPlan === 'free') return '1 channel';
+                      if (userPlan === 'monthly') return '3 channels';
+                      if (userPlan === 'yearly') return '5 channels';
+                      return '1 channel';
+                    })()}
+                  </span>
+                </p>
+              </div>
+              <Button
+                onClick={() => {
+                  // Check channel limit
+                  const userPlan = user?.plan || 'free';
+                  const channelLimit = userPlan === 'free' ? 1 : userPlan === 'monthly' ? 3 : 5;
+                  const currentChannels = platformStatus.platforms.filter((p: any) => p.platform === 'youtube').length;
+
+                  if (currentChannels >= channelLimit) {
+                    alert(`You've reached your plan limit of ${channelLimit} channel(s). Please upgrade to connect more channels.`);
+                    return;
+                  }
+
+                  setSelectedPlatform('youtube');
+                  setShowConnectDialog(true);
+                }}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                <Youtube className="w-4 h-4 mr-2" />
+                Connect New Channel
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Connected Platforms Section */}
       {platformStatus?.platforms.some(p => p.status === 'connected') ? (
@@ -276,7 +298,7 @@ export default function IntegrationsPage() {
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6">
                   <div className="text-center">
-                    <Button 
+                    <Button
                       variant="outline"
                       size="sm"
                       className="border-red-500 text-red-400 hover:bg-red-500/10 text-xs"
@@ -303,7 +325,7 @@ export default function IntegrationsPage() {
           </CardHeader>
           <CardContent className="p-4 sm:p-6">
             <div className="text-center">
-              <Button 
+              <Button
                 className="bg-blue-600 hover:bg-blue-700 text-sm"
                 onClick={() => {
                   setSelectedPlatform('youtube');
@@ -349,7 +371,7 @@ export default function IntegrationsPage() {
             <Button variant="outline" onClick={() => setShowConnectDialog(false)}>
               Cancel
             </Button>
-            <Button 
+            <Button
               onClick={connectPlatform}
               disabled={connecting || !accountId.trim()}
               className="bg-red-600 hover:bg-red-700"
@@ -389,7 +411,7 @@ export default function IntegrationsPage() {
             <Button variant="outline" onClick={() => setShowDisableDialog(false)}>
               Cancel
             </Button>
-            <Button 
+            <Button
               className="bg-yellow-600 hover:bg-yellow-700"
               onClick={() => {
                 setShowDisableDialog(false);
@@ -427,7 +449,7 @@ export default function IntegrationsPage() {
             </div>
             <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
               <div className="flex items-center gap-2 text-blue-400">
-                <MessageCircle className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" />
                 <span className="text-sm font-medium">Stay Connected!</span>
               </div>
               <p className="text-xs text-blue-300 mt-1">
@@ -436,7 +458,7 @@ export default function IntegrationsPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button 
+            <Button
               onClick={() => setShowComingSoonDialog(false)}
               className="bg-blue-600 hover:bg-blue-700"
             >
@@ -447,4 +469,4 @@ export default function IntegrationsPage() {
       </Dialog>
     </div>
   );
-} 
+}

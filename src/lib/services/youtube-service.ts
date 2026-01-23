@@ -11,8 +11,8 @@ const getYouTubeClient = () => {
         throw new Error("YouTube API key is not configured.");
     }
     return google.youtube({
-      version: 'v3',
-      auth: process.env.YOUTUBE_API_KEY
+        version: 'v3',
+        auth: process.env.YOUTUBE_API_KEY
     });
 };
 
@@ -22,7 +22,7 @@ const getYouTubeClient = () => {
  */
 export async function getChannelStats(channelId: string) {
     console.log(`Fetching stats for channel ID: ${channelId}`);
-    
+
     return withRateLimit(async () => {
         const youtube = getYouTubeClient();
 
@@ -44,10 +44,13 @@ export async function getChannelStats(channelId: string) {
                 return null;
             }
 
+            // Prefer maxres, then high, then medium, then default
+            const thumbnails = channel.snippet.thumbnails || {};
+            const avatar = thumbnails.maxres?.url || thumbnails.high?.url || thumbnails.medium?.url || thumbnails.default?.url || null;
             const result = {
                 id: channel.id!,
                 title: channel.snippet.title!,
-                avatar: channel.snippet.thumbnails?.high?.url || channel.snippet.thumbnails?.medium?.url || channel.snippet.thumbnails?.default?.url,
+                avatar,
                 subscribers: parseInt(channel.statistics.subscriberCount!, 10),
                 views: parseInt(channel.statistics.viewCount!, 10),
                 videos: parseInt(channel.statistics.videoCount!, 10),
@@ -57,7 +60,7 @@ export async function getChannelStats(channelId: string) {
             return result;
         } catch (error: any) {
             console.error(`Error fetching real channel stats for ${channelId}:`, error);
-            
+
             // Check if it's a quota exceeded error
             if (error.message && error.message.includes('quota')) {
                 console.warn('YouTube API quota exceeded. Using fallback data.');
@@ -72,7 +75,7 @@ export async function getChannelStats(channelId: string) {
                     url: `https://www.youtube.com/channel/${channelId}`
                 };
             }
-            
+
             throw new Error("Failed to fetch channel statistics from YouTube. Please check the Channel ID.");
         }
     });
@@ -85,7 +88,7 @@ export async function getChannelStats(channelId: string) {
 export async function getMostViewedVideo(channelId: string) {
     return withRateLimit(async () => {
         const youtube = getYouTubeClient();
-        
+
         try {
             const response = await youtube.search.list({
                 part: ['snippet'],
@@ -95,7 +98,7 @@ export async function getMostViewedVideo(channelId: string) {
                 maxResults: 1,
                 fields: 'items(id(videoId),snippet(title))'
             });
-            
+
             const mostViewed = response.data.items?.[0];
             if (!mostViewed || !mostViewed.id?.videoId) {
                 return { title: "No videos found", views: 0 };
@@ -116,7 +119,7 @@ export async function getMostViewedVideo(channelId: string) {
 
         } catch (error: any) {
             console.error(`Error fetching most viewed video for ${channelId}:`, error);
-            
+
             // Check if it's a quota exceeded error
             if (error.message && error.message.includes('quota')) {
                 console.warn('YouTube API quota exceeded. Using fallback data for most viewed video.');
@@ -125,7 +128,7 @@ export async function getMostViewedVideo(channelId: string) {
                     views: 0
                 };
             }
-            
+
             throw new Error("Failed to fetch most viewed video.");
         }
     });
@@ -161,5 +164,54 @@ export async function searchYoutubeByKeyword(query: string, maxResults: number =
     });
 }
 
+/**
+ * Fetches recent videos with detailed metadata for a given YouTube channel.
+ */
+export async function getRecentVideosDetailed(channelId: string, maxResults: number = 5) {
+    return withRateLimit(async () => {
+        const youtube = getYouTubeClient();
+
+        try {
+            // Step 1: Get recent videos
+            const searchResponse = await youtube.search.list({
+                part: ['snippet'],
+                channelId: channelId,
+                order: 'date',
+                type: ['video'],
+                maxResults: maxResults,
+                fields: 'items(id(videoId),snippet(title,description,publishedAt))'
+            });
+
+            const items = searchResponse.data.items || [];
+            if (items.length === 0) return [];
+
+            const videoIds = items.map((item: any) => item.id?.videoId).filter(Boolean) as string[];
+
+            // Step 2: Get detailed metadata and stats for these videos
+            const detailsResponse = await youtube.videos.list({
+                part: ['snippet', 'contentDetails', 'statistics'],
+                id: videoIds,
+                fields: 'items(id,snippet(title,description,tags,publishedAt),contentDetails(duration),statistics(viewCount,likeCount,commentCount))'
+            });
+
+            return (detailsResponse.data.items || []).map((video: any) => ({
+                id: video.id,
+                title: video.snippet?.title,
+                description: video.snippet?.description,
+                tags: video.snippet?.tags || [],
+                publishedAt: video.snippet?.publishedAt,
+                duration: video.contentDetails?.duration,
+                views: parseInt(video.statistics?.viewCount || '0', 10),
+                likes: parseInt(video.statistics?.likeCount || '0', 10),
+                comments: parseInt(video.statistics?.commentCount || '0', 10)
+            }));
+
+        } catch (error: any) {
+            console.error(`Error fetching recent videos for ${channelId}:`, error);
+            return [];
+        }
+    });
+}
+
 // Ensure this file is treated as a module
-export {};
+export { };

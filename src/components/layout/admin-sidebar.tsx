@@ -17,7 +17,7 @@ import React from 'react';
 import { hasUnrepliedAdminFeedback } from '@/lib/feedback-store';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAdminProfile } from '@/app/admin/profile-context';
-import { AdvancedLoader } from '@/components/ui/advanced-loader';
+import { Skeleton } from "@/components/ui/skeleton";
 
 const menuItems = [
   { href: '/admin/overview', label: 'Overview', icon: BarChart },
@@ -58,19 +58,11 @@ export function AdminSidebar() {
       <SidebarContent>
         {isLoading ? (
           <div className="space-y-4 p-4">
-            <AdvancedLoader 
-              type="data" 
-              size="sm" 
-              text="Loading admin panel..." 
-              subtext="Preparing dashboard"
-              className="mx-2"
-            />
-            {/* Show skeleton menu items while loading */}
-            <div className="space-y-2">
+            <div className="space-y-4">
               {menuItems.map((item, index) => (
-                <div key={item.href} className="flex items-center gap-3 py-3 px-4 rounded-lg bg-muted/20 animate-pulse">
-                  <div className="h-4 w-4 bg-muted rounded" />
-                  <div className="h-4 bg-muted rounded flex-1" style={{ width: `${Math.random() * 60 + 40}%` }} />
+                <div key={item.href} className="flex items-center gap-3 py-2 px-4">
+                  <Skeleton className="h-4 w-4 rounded" />
+                  <Skeleton className="h-4 flex-1" style={{ maxWidth: `${60 + Math.random() * 30}%` }} />
                 </div>
               ))}
             </div>
@@ -78,7 +70,7 @@ export function AdminSidebar() {
         ) : (
           <SidebarMenu className="gap-4">
             {menuItems.map((item) => (
-              <SidebarMenuItem 
+              <SidebarMenuItem
                 key={item.href}
                 notification={item.href === '/admin/feedback' ? hasNewFeedback : false}
               >

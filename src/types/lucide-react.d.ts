@@ -44,4 +44,57 @@ declare module 'lucide-react' {
   export const Eye: ComponentType<IconProps>;
   export const Video: ComponentType<IconProps>;
   export const TrendingUp: ComponentType<IconProps>;
-} 
+  
+  // Adding missing icons that are causing TypeScript errors
+  export const AlertCircle: ComponentType<IconProps>;
+  export const Brain: ComponentType<IconProps>;
+  export const Lightbulb: ComponentType<IconProps>;
+  export const Rocket: ComponentType<IconProps>;
+  export const Star: ComponentType<IconProps>;
+  export const Award: ComponentType<IconProps>;
+  export const Trophy: ComponentType<IconProps>;
+  export const ArrowRight: ComponentType<IconProps>;
+  export const ArrowLeft: ComponentType<IconProps>;
+  export const Calendar: ComponentType<IconProps>;
+  export const CalendarDays: ComponentType<IconProps>;
+  export const Globe: ComponentType<IconProps>;
+  export const Smartphone: ComponentType<IconProps>;
+  export const Monitor: ComponentType<IconProps>;
+  export const Tablet: ComponentType<IconProps>;
+  export const PieChart: ComponentType<IconProps>;
+  export const LineChart: ComponentType<IconProps>;
+  export const Gavel: ComponentType<IconProps>;
+  export const UserCheck: ComponentType<IconProps>;
+  export const MessageSquareQuote: ComponentType<IconProps>;
+  export const Grid3X3: ComponentType<IconProps>;
+  export const Layout: ComponentType<IconProps>;
+  export const Layers: ComponentType<IconProps>;
+  export const Maximize2: ComponentType<IconProps>;
+  export const Minimize2: ComponentType<IconProps>;
+  
+  // Team management icons
+  export const Plus: ComponentType<IconProps>;
+  export const ShieldCheck: ComponentType<IconProps>;
+  export const List: ComponentType<IconProps>;
+  export const Pencil: ComponentType<IconProps>;
+  export const PlusCircle: ComponentType<IconProps>;
+  export const Search: ComponentType<IconProps>;
+  export const Filter: ComponentType<IconProps>;
+  export const MoreVertical: ComponentType<IconProps>;
+  export const Mail: ComponentType<IconProps>;
+  export const UserX: ComponentType<IconProps>;
+  export const Edit: ComponentType<IconProps>;
+  export const Upload: ComponentType<IconProps>;
+  export const Trash: ComponentType<IconProps>;
+  
+  // Additional icons used in ProfessionalChatWidget
+  export const Bot: ComponentType<IconProps>;
+  export const Send: ComponentType<IconProps>;
+  export const Volume2: ComponentType<IconProps>;
+  export const VolumeX: ComponentType<IconProps>;
+  export const X: ComponentType<IconProps>;
+  export const Copy: ComponentType<IconProps>;
+  export const ThumbsUp: ComponentType<IconProps>;
+  export const ThumbsDown: ComponentType<IconProps>;
+  export const MoreHorizontal: ComponentType<IconProps>;
+}

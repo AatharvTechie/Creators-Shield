@@ -35,8 +35,8 @@ const platformSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Compound index to ensure one platform per user
-platformSchema.index({ userId: 1, platform: 1 }, { unique: true });
+// Compound index to allow multiple channels per user, but prevent duplicate channelIds
+platformSchema.index({ userId: 1, platform: 1, 'data.channelId': 1 }, { unique: true, sparse: true });
 
 const Platform = mongoose.models.Platform || mongoose.model('Platform', platformSchema);
 

@@ -15,6 +15,7 @@ export function DashboardHeader({ title, admin = false }: { title?: string, admi
   const pathname = usePathname();
   const dashboardData = useDashboardData();
   const user = dashboardData?.user;
+  const platformStatus = dashboardData?.platformStatus;
   let displayName = '';
   let avatar = '';
   let avatarFallback = '';
@@ -24,16 +25,28 @@ export function DashboardHeader({ title, admin = false }: { title?: string, admi
     avatar = profile.avatar;
     avatarFallback = displayName ? displayName.charAt(0) : 'A';
   } else {
-    displayName = user?.youtubeChannel?.title || user?.displayName || user?.name || 'Creator';
-    avatar = user?.youtubeChannel?.thumbnail || user?.avatar || '';
-    avatarFallback = displayName ? displayName.charAt(0) : 'C';
+    // Priority: platformStatus?.data?.avatar → user?.youtubeChannel?.thumbnail → user?.avatar
+    const platformAvatar = platformStatus?.data?.avatar;
+    const channelThumbnail = user?.youtubeChannel?.thumbnail;
+
+    // Prefer Platform Status (Real-time) -> User Profile Channel Thumb -> Generic Avatar
+    avatar = platformAvatar || channelThumbnail || user?.avatar || user?.image || '';
+
+    // Display Name Logic
+    displayName = platformStatus?.data?.title || user?.youtubeChannel?.title || user?.displayName || user?.name || 'Creator';
+
+    // Fallback logic
+    avatarFallback = displayName ? displayName.charAt(0).toUpperCase() : 'C';
+
+    // DEBUG: Log to see what we are getting
+    // console.log("Header Avatar:", { platformAvatar, channelThumbnail, final: avatar });
   }
 
   let sidebarCollapsed = false;
   try {
     const sidebar = useSidebar();
     sidebarCollapsed = sidebar.state === 'collapsed';
-  } catch {}
+  } catch { }
 
   // Profile Glow Logic
   const [showGlow, setShowGlow] = React.useState(false);
@@ -53,16 +66,16 @@ export function DashboardHeader({ title, admin = false }: { title?: string, admi
       <div className="lg:hidden">
         <MobileNav />
       </div>
-      
+
       {/* Desktop Sidebar Trigger - Only show on desktop */}
       <div className="hidden lg:block">
         <SidebarTrigger className="touch-target" />
       </div>
-      
+
       {/* Responsive Header Content */}
       {sidebarCollapsed ? (
         <div className="flex items-center gap-2 sm:gap-3 transition-all duration-300">
-          <Avatar className={`h-6 w-6 sm:h-8 sm:w-8 md:h-10 md:w-10 transition-all duration-300 ${showGlow ? 'profile-glow' : ''}`}> 
+          <Avatar className={`h-6 w-6 sm:h-8 sm:w-8 md:h-10 md:w-10 transition-all duration-300 ${showGlow ? 'profile-glow' : ''}`}>
             <AvatarImage src={avatar} alt={displayName} loading="eager" />
             <AvatarFallback className="text-xs sm:text-sm md:text-base">{avatarFallback}</AvatarFallback>
           </Avatar>
@@ -75,7 +88,7 @@ export function DashboardHeader({ title, admin = false }: { title?: string, admi
           {title || (admin ? 'Admin Dashboard' : 'Creator Dashboard')}
         </h1>
       )}
-      
+
       {/* Spacer */}
       <div className="flex-1" />
     </header>

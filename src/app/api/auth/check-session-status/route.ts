@@ -8,7 +8,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'changeme';
 export async function POST(request: NextRequest) {
   try {
     const token = request.headers.get('authorization')?.replace('Bearer ', '');
-    
+
     if (!token) {
       console.log('❌ No token provided in request');
       return NextResponse.json(
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     }
 
     await connectToDatabase();
-    
+
     // Decode JWT to get session ID
     let decoded: any;
     try {
@@ -30,12 +30,12 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
-    
+
     const sessionId = decoded.sessionId;
     const userId = decoded.id;
-    
+
     console.log('🔍 Checking session:', { sessionId, userId });
-    
+
     if (!sessionId) {
       console.log('❌ No session ID in token');
       return NextResponse.json(
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     }
 
     // First, try to find session by sessionId
-    let session = await Session.findOne({ 
+    let session = await Session.findOne({
       sessionId: sessionId,
       isActive: { $ne: false },
       expiresAt: { $gt: new Date() } // Check if session hasn't expired
@@ -61,30 +61,10 @@ export async function POST(request: NextRequest) {
     });
 
     if (!session) {
-      // If session not found by sessionId, try to find any active session for this user
-      console.log('🔍 Session not found by sessionId, checking for any active session for user');
-      session = await Session.findOne({ 
-        user: userId,
-        isActive: { $ne: false },
-        expiresAt: { $gt: new Date() }
-      }).exec();
-      
-      if (session) {
-        console.log('✅ Found active session for user, but sessionId mismatch. Updating sessionId...');
-        // Update the session with the correct sessionId from token
-        await Session.updateOne(
-          { _id: session._id },
-          { sessionId: sessionId }
-        );
-        session.sessionId = sessionId;
-      }
-    }
-
-    if (!session) {
       console.log('❌ Session not found or logged out:', sessionId);
       return NextResponse.json(
-        { 
-          valid: false, 
+        {
+          valid: false,
           message: 'Session has been logged out',
           forceLogout: true
         },

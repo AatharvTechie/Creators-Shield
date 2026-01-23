@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    
+
     // Verify the token
     const payload = await verifyToken(token);
     if (!payload) {
@@ -21,11 +21,20 @@ export async function GET(req: NextRequest) {
 
     // Connect to database to get full user data
     await connectToDatabase();
-    
+
     // Find user in database
-    const user = await Creator.findOne({ email: payload.email }).lean();
+    const user = await (Creator as any).findOne({ email: payload.email }).lean();
     if (!user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
+    }
+
+    // Check for plan expiry
+    let effectivePlan = user.plan || 'free';
+    if (user.planExpiry) {
+      const expiryDate = new Date(user.planExpiry);
+      if (expiryDate < new Date()) {
+        effectivePlan = 'free';
+      }
     }
 
     // Return user data (excluding sensitive information)
@@ -34,7 +43,7 @@ export async function GET(req: NextRequest) {
       email: user.email,
       name: user.name,
       role: payload.role,
-      plan: user.plan,
+      plan: effectivePlan,
       planExpiry: user.planExpiry,
       youtubeChannelId: user.youtubeChannelId,
       youtubeChannel: user.youtubeChannel,
@@ -44,7 +53,7 @@ export async function GET(req: NextRequest) {
 
   } catch (error) {
     console.error('Token verification failed:', error);
-    return NextResponse.json({ 
+    return NextResponse.json({
       error: 'Token verification failed',
       details: error instanceof Error ? error.message : 'Unknown error'
     }, { status: 500 });

@@ -82,13 +82,13 @@ export function PlanCard({ userPlan, planExpiry, userEmail }: PlanCardProps) {
         const now = new Date();
         const expiry = new Date(planExpiry);
         const diff = expiry.getTime() - now.getTime();
-        
+
         if (diff <= 0) {
           setTimeUntilExpiry('Expired');
         } else {
           const days = Math.floor(diff / (1000 * 60 * 60 * 24));
           const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-          
+
           if (days > 0) {
             setTimeUntilExpiry(`${days} day${days > 1 ? 's' : ''} remaining`);
           } else {
@@ -138,7 +138,7 @@ export function PlanCard({ userPlan, planExpiry, userEmail }: PlanCardProps) {
     <Card className="relative overflow-hidden border-2 border-primary/20 shadow-xl">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
-      
+
       <CardHeader className="relative z-10 pb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -164,7 +164,7 @@ export function PlanCard({ userPlan, planExpiry, userEmail }: PlanCardProps) {
             </div>
             <p className="text-xs text-muted-foreground">{currentPlan.duration}</p>
           </div>
-          
+
           <div className="p-3 bg-muted/30 rounded-lg">
             <div className="flex items-center gap-2 mb-1">
               <FaClock className="w-4 h-4 text-primary" />
@@ -207,7 +207,7 @@ export function PlanCard({ userPlan, planExpiry, userEmail }: PlanCardProps) {
             <p className="text-xs text-muted-foreground mb-3">
               Get unlimited access to all features and priority support
             </p>
-            <Button 
+            <Button
               onClick={handleUpgrade}
               disabled={isUpgrading}
               className="w-full text-xs h-8"

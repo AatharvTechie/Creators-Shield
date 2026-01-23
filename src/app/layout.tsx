@@ -1,5 +1,5 @@
 
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import { Inter, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { CookieConsent } from '@/components/layout/cookie-consent';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,7 +40,8 @@ export default function RootLayout({
       </head>
       <body className={cn("font-body antialiased", inter.variable, sourceCodePro.variable)} suppressHydrationWarning>
         <Providers>
-            {children}
+          {children}
+          <CookieConsent />
         </Providers>
       </body>
     </html>

@@ -1,0 +1,440 @@
+[33m110e998[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m CS Final code commit to vercel
+[33m5f3e9bb[m Final Code updation
+[33m2ae8d5d[m update the changes
+[33mb98e285[m Changes updated
+[33mf67207f[m all set
+[33ma25178c[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Final updates
+[33m54a3cbc[m Vercel deployement
+[33m2503a6e[m Vercel deploy success with CS
+[33m0c89621[m Vercel deployed
+[33mdf6185f[m Vercel deploy
+[33m047b510[m 2nd commit to vercel successfully
+[33mfdb7cfc[m new commit changes deploy
+[33ma7cdaa0[m working chnages
+[33mc4e6912[m Delpoy  changes to vercel
+[33md5b7b41[m COde done
+[33mdd31f72[m Final Updation
+[33m50a6f92[m All changed
+[33mc73dcef[m Update new code
+[33mb8f9804[m Code update
+[33m433ae9c[m Force fresh deployment - clear cache
+[33m33aa5fb[m Proceed with final changes
+[33m7f5be5f[m Proceed with final thingss
+[33mcdb6c53[m update
+[33m8d4a1c1[m Proceed with final changes
+[33m112225e[m Code is finally working
+[33m2293a78[m Build fixes and dependency patching
+[33m18c84dc[m Install speakeasy and qrcode for 2FA
+[33mddaaddb[m Add missing dependencies for deployment
+[33md74b5f0[m New changes uoloaded
+[33m5af4169[m Final touch changes
+[33m13e7297[m Update the changes
+[33m37956c1[m update chanGes
+[33m3d3f374[m Update changes
+[33m74feb9d[m added new changes
+[33mb0b9b1b[m Payment integration succeess
+[33mdab823b[m Updated code
+[33m6b46c5f[m Update Automated Scan feature
+[33m684fe6d[m Update change
+[33mb0235b1[m Integrate the latest features
+[33mb0de954[m Update the admin dashboard
+[33mdd2f6c0[m The Final feature is pending
+[33m4763e5c[m Settings feature integrated into Creator UI
+[33md4aaf71[m Add new files
+[33m55a427e[m Update new changes
+[33m2001497[m Latest Uploads Feature Added
+[33m16d7f69[m OAuth 2.0 Integratioin successful
+[33m70cd073[m Added Authentication Features
+[33m5998201[m Update the Initial changes
+[33mcd301cf[m jaise tune kiya hai na ki approve kare jab admin to mail jayega creator
+[33m96c06d3[m isko thik kro Runtime Error
+[33mecbd958[m agar creator Creator Shield Community se contact karna chahte hai to Ema
+[33mffaee0d[m but i want to verify ki mail recieve ho rha hai ki nahi ek kaam karo jus
+[33me04c872[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mfcae3d8[m Now I want to add the email system let me give you the resend api jaise
+[33me117319[m Subject: Copyright Infringement Takedown Request for Unauthorized Use of
+[33m4a0ff17[m first problem admin ka overview page access karne pe 404 page not found
+[33m58fbb25[m no creator ki image and uska name nahi render ho rha hai admin mai strik
+[33m7a24820[m first task when the creator submit their report to the admin so the crea
+[33m1377083[m default theme achi hai lekin Jo Light theme hai na blue or orange color
+[33m31644de[m first problem default ke siwa baki dono theme work nahi kar rahi hai cha
+[33m798e5bd[m Solve the Youtube Api endpoint
+[33mf1dafb7[m Update initial changes
+[33m91d475e[m jo top left mai profile ka option hai na waha pe bhi render karo profile
+[33m2b47f8a[m no tum kuch mistake rahe ho mera youtube channel sahi connect ho raha ha
+[33mdc809d2[m youtube channel connect ho raha hai lekin overview, analytics pe real da
+[33mfc796fb[m yaar mai settings pe click kar raha hu lekin settings open nahi ho rahi
+[33m1451477[m Implement a YouTube connect feature inside the settings page of a Fireba
+[33mb4ecc84[m something goes wrong when connecting the youtube channel. when the creat
+[33mb6c3067[m 5 theme nahi chahiye mujhe 3 chahiye default theme dark honi chahiye, li
+[33mf7ebc52[m I’m building a Firebase-based app for Creators and Admins. I want to imp
+[33m32f9868[m abhi ke liye ye authenticated routes testing hatao kyuki mujhe abhi core
+[33m7f6bb0d[m client secret - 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, clientId = 10730507
+[33md6f54ca[m dekho mujhe theme sirf 3 chahiye diferent combinations mai jo best ho us
+[33md5873c0[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb2dafe1[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m670ad9e[m task 1. settings mai youtube connect nahi ho raha hai. api AIzaSyAFPifzv
+[33md2296cf[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4679d45[m dekho tumne mere authentication ka chakkar mai mera baki app features ke
+[33m3b2d48d[m or mere ye app se authentication test ye sab hatao UI se bhi or code se
+[33ma3c9e17[m nahi maine bola na mujhe next-auth nahi implement karna hai tumse bola n
+[33m1a852b8[m set up the full OAUTH 2.0 authentication system with 0 mistakes
+[33m5dcf551[m dekho isko OAuth ko final fix and working karo bss kaise bhi mujhe nahi
+[33mfcbd173[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m94fa583[m .+.
+[33m4c5fef2[m npm run dev kiya to ye eeror de raha hai ⨯ Failed to start server Error:
+[33m6e63145[m Firebase Studio ke preview domain (studio.firebase.google.com) se jab ma
+[33m2a3c776[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mbc430f3[m Mujhe NextAuth ya koi bhi backend-based authentication system use nahi k
+[33m764d872[m yaar iss error ko jad se khaatam karo isko check karo kaha ye hai or fix
+[33m4744815[m phir se build karo Oauth mujhe koi error nahi chahiye thikk
+[33mf2042d5[m ClientFetchError: Failed to execute 'json' on 'Response': Unexpected end
+[33m4d2aa08[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mc49cb1d[m kaam pehla jab koi ceator strike request submit kare to uska real data l
+[33m3d4f322[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4cb5569[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mecd5aef[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4127a04[m Mujhe Google OAuth setup karwana hai taaki creator jab sign in kare, to
+[33m2af2a43[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m7e42778[m channel connect ho raha hai lekin ab connect hone ke baad bhi sare optio
+[33m88f13e9[m nahi kuch problem hai youtube channel ache se connect nahi ho raha hai t
+[33m0db5eab[m jab mai chanle connect kar raha hu to turant connect nahi ho raha or jab
+[33m59f91f8[m kaam pehla Creator Dashboard option nahi hai Activity feed ke upar banao
+[33m9dd0072[m I see this error with the app, reported by NextJS, please fix it. The er
+[33ma1ee352[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m66a1c36[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb6d0c40[m mujhe abhi koi authentication system nahi chwhiye pura auth system and l
+[33ma3509f9[m fix all the errors make it working and
+[33mef64647[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m72cc24c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m7453ff5[m Task 1. authentication system hatao pura or related files and libraries
+[33m72e89ae[m An unexpedted error occured aa raha hai kya kar rahe ho yaar please haat
+[33mb8ae255[m error de raha hai could not send OTP. please try again later ye meri res
+[33m080f203[m mujhe ye authentication system nahi chahiye isse hata do or isse related
+[33m509ffbb[m ek baar phir se authentication system with database connection ache se i
+[33m630b685[m abhi bhi same eror hit ho rh hh isko thik karo ye chije check karo or do
+[33m739da48[m still the problem persist of internal server error while registering mia
+[33m0657355[m internal server error occured aa raha hai iss issue ko fully final khata
+[33m39a0b83[m problem 1. jab koi creator apna youtube channel connect kare to mongodb
+[33mbbba2bb[m bss data dikha raha hai na koi profile photo show ho rahi hai to kaise p
+[33ma8ad3aa[m when I am connecting my youtube channel the dummy data shown and actual
+[33ma1fdf35[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m638a0d7[m ek kaam karo ki mongodb url and secrets ko comment kr do abhi ke liye pe
+[33m3c8cbea[m ek baar phir se pura auth architecture implement kro with correct approa
+[33m253d159[m problem One - mera register data mongodb mai save nahi ho raha hai isse
+[33m59e9218[m now attach the real mongodb Database okay I am giving you my Database St
+[33m7661b24[m an internal server error occured when signing in or registering why chec
+[33m9bc55c8[m acha banaya hai lekin ye ek single page hai mujhe mujhe aise chahiye ki
+[33m94be35e[m isko thik karo nahi to iski jagah pe koi or library use kar lo
+[33m6fc502a[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1c8d6de[m I see this error with the app, reported by NextJS, please fix it. The er
+[33ma5b6154[m Please design and implement a fully functional 3D animated main UI for t
+[33ma7af270[m task 1 - register krne pe internal server error through kar raha hai to
+[33m69c904a[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m72af1e7[m ek kaam karo ki normal Auth banao register mai Name email and password a
+[33mf18d159[m error de raha hai ki Failed to load AI models isko puri tarah se thik ka
+[33m0819d76[m I see this error with the app, reported by NextJS, please fix it. The er
+[33md243e75[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m32bca15[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8b2608f[m I want to implement a face recognition-based authentication system for m
+[33mfcc6182[m ek baar server side check karo ki koi mistake to nahi ho rahi hai signup
+[33m4816b12[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m7f199cd[m Please remove NextAuth completely from the project and implement a custo
+[33m883723d[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m9040ba0[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m5c9b4da[m I'm getting this error in my API route:
+[33mfee1a5e[m jab mai register ya login kar ra hu to ye error aa rha hai after clickin
+[33m3920038[m ekho pura login ka code hatao do fhir se pura login ka ode likho or jab
+[33mb436523[m ek kaam karo phir se pura autentication system check karo oor need pade
+[33m808d9ed[m After successful login, the app is redirecting to the correct route — bu
+[33mc034951[m fetchServerAction node_modules/next/src/client/components/router-reducer
+[33m1e5eaa1[m abhi bhi UI pe blank show ho rahi hai kuch to gad bad hai ya to data db
+[33m8c79f44[m Still something goes wrong with routes just check it what mistake yout a
+[33mdf1f3e5[m tum kuch mistake kar rahe ho mai signin to ho raha hu but uske baad jab
+[33m10cdd7a[m abhi login karne ke baad /dashboard pe to ja raha hu lekin kuch UI pe aa
+[33m7b22163[m Youtbe channel connect nahi ho raha hai or register krne ke baad direct
+[33m5684a3b[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m23d825f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mfcab26f[m ek to ye error jadd se hatao and fix karo isko and dursa task jab mai di
+[33mf391b3f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb5f3fc1[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4e99c5d[m phirse dubara mongodb pura setup karo lekin ye Console Error Server
+[33m768c1a2[m ek kaam karo phir se pura mongodb connection check karo ye error ab nahi
+[33m3b8d68f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m125c578[m mere db ka  name hai creator_shield_db or ye error thik karo or maine ne
+[33mdbc27ea[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m0d9f48d[m SESSION_SECRET=sW9zFvB8dJq2N6eLkU7pHtRgXyVzA5Cv  ye raha session secret
+[33m2be9a45[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m10551a7[m authentication failed error aa raha hai jab mai platform connect kar rah
+[33mf4d95f7[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m2eaf18a[m work 1. jab mai real youutbe channel connect kar raha hu to kuch random
+[33m4e62f82[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m167685d[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m5117db1[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mbd8dc5c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33me50477f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m26b5803[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m14a5193[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m615d7f3[m implement user authentication using Firebase Authentication — without an
+[33m7a1f45f[m mere analytics mai charts mai kuch show nahi ho raha hai kuch mistake ha
+[33m7a9f4e2[m when i am disconnecting my account it give error discounnet is not defin
+[33m988acbc[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m3d80ec1[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m24fa10a[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m74d5091[m remove the authentication system completelu
+[33m151d0a9[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m739dd37[m I see this error with the app, reported by NextJS, please fix it. The er
+[33md8c2ec7[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4c0e836[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mf539f6b[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4c8876e[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8be1df3[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1e4a0cd[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mde51b98[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m2ea9c5c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mbe0eaa9[m still Runtime Error
+[33mcd2f3f3[m I see this error with the app, reported by NextJS, please fix it. The er
+[33maec6ca5[m Now its good mujhe ab authentication system implement karna hai jo user
+[33m20b4db7[m now its working good but the creator data which showing on each options
+[33mfbdc662[m error updatin the path displayName would create a conflict at displayNam
+[33mc03cf1b[m “YouTube channel verification pehle sahi kaam kar raha tha, lekin jab se
+[33mbf50b1d[m not fixed yet re-check the final logic of database feature add karte tim
+[33m5be8734[m still the error persist and I am not able to connect my channel successf
+[33m7726f13[m ye rahi meri mongodb string isse achse se protect karna taki koi access
+[33m8ba0542[m AIzaSyAFPifzvBYHvsnrddTQ2HN_O1X03mJ4BaA ye rahi real youtube api key lo
+[33m0f7eaa1[m kuch logic issue hai jab youtube connect kar raha hu to server configura
+[33m5f6da86[m no kuch mistake hui hai tumse logic mai check karo emial pe koi mail rec
+[33m58f34e7[m tum ek kaam karo ki onlinewlallah99@gmail.com ko  your-test-email@exampl
+[33m4a18a67[m but mai test kaise karu ki email feature work kar raha hai ya nahi maine
+[33m11eba3b[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mbaf242d[m ab mujhe ek feature add karna hai ki jaise hi admin us particular creato
+[33m0daac3d[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m38c30a9[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb21239f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1bc604d[m New "Submit to YouTube" Feature: Admin jab strike details dekhta hai, to
+[33maf37bac[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1420f35[m mujhe ab admin ye feautre add karna hai jo creators se report submit ki
+[33maa724e5[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4e97056[m mujhe kya karna hai ab craetor UI mai violations option mai action mai 1
+[33ma4a78ca[m something is wrong mere channel connect karne ke baad bhi dashboard or a
+[33m99438db[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m9f38363[m ye error thik karo or green dot sahi se adjust karo fix it and working
+[33m702b8e7[m thats great but I also want when admin recieve a feedback from creator s
+[33m021fd76[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1b70d0e[m abhi creator and admin dono ke feedback option mai 404 page not found sh
+[33m59c24da[m 🎯 Build a full-featured Creator Feedback System inside my CreatorShield
+[33m28e9b3f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb9a3ed0[m I see this error with the app, reported by NextJS, please fix it. The er
+[33me5861ff[m web monitoring mai jo tumne feature diya hai usko persist rakho or usme
+[33mceb8252[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m21894b9[m I see this error with the app, reported by NextJS, please fix it. The er
+[33madec889[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8717c98[m 🗃️ Manage registered content
+[33m4aa8d52[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m9cbc0d8[m add the theme change mode with 3 differennt combinations inside the sett
+[33m15571d4[m ek kaam karo phirse ye youtube ka system means logic likho or is baar ko
+[33mc005a57[m problem kuch data sharing mai hai nahi to platform to connected hai but
+[33mb5171bc[m yaar mera data show nahi ho raha hai dashboard mai or analytics mai kya
+[33m6894f58[m 🔄 Task: Please remove all logic related to the Clock feature from the p
+[33m8dbca10[m ek kaam karo ki clock jab thi na tab ke time pe jo code tha wahi revoke
+[33mac30843[m abhi bhi data show nahi ho raha final fix karo
+[33m70aa253[m tumne clock ko hatane ke sath kuch mistake kari hai after connecting you
+[33m5b8403e[m ek kaam karo clock hata do
+[33m723d7b2[m Could not load dashboard data. Please make sure your channel is connecte
+[33mfc8c40b[m Requirement: In the creator dashboard, until the creator connects their
+[33mdea3c22[m tum ek baar phir se logic check karo ye youtube or uske data rendering s
+[33m492e277[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m783f36c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mb34813f[m problem 1. maine already youtube channel connect kr diya hai but vo keh
+[33me1eceb1[m ek karrm karo overview mai kuch aise links do jo creators ke liye import
+[33mdbf95d5[m task 1. countrt filter ka lpogic fhir se apply karo kyuki visivle nahi h
+[33m4e6b338[m creator panel mai overview option mai cloock size chota hai thoda bada k
+[33m13f4ec2[m ye task karne hai 1. abhi tumhara country logic thik nahi hai srif us lo
+[33m528ccc6[m but visible nahi ho raha country dropdown ek baar check karo
+[33m853dde1[m watch ab thik hai bs jis Card div mai hai usme padding thoda sa or margi
+[33mdff2978[m dekho tum khud kya problem hai ab
+[33m4c574a5[m correct the watch UI because uske niddles bahar aa rhe hai watch circle
+[33m1cf4f97[m abhi ye authentication or nextauth logic hata do abhi mainly apn ko app
+[33m14313cc[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m2611abf[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m0a02151[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m9217c44[m Matched item preview (image, text, or video thumbnail)
+[33m0726a88[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m33d165b[m Legal reporting center
+[33m687782b[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1ac3175[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m2b46883[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m7811cc8[m ek kaam karo ki mongodb connnection bhi hatao abhi ke bahi bhot errors a
+[33m91996ac[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m72a19d2[m ye issue fix karo or youtube api ye hai AIzaSyDqTvZ8e4INTIOos-f0y-ACQzQR
+[33m55ea5fc[m Module not found: Can't resolve 'googleapis' ye error fix and working ag
+[33mff0613d[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8bf3120[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mf71fec5[m I see this error with the app, reported by NextJS, please fix it. The er
+[33ma9aafcd[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m366b559[m ek karo ki abhi ke liye auth system hata do hum baad mai ispe work kareg
+[33m762d08d[m tum kyu mistake kar rahe ho wahi error phir se hit ho raha hai final eli
+[33mf51e94d[m hit error related to SSL alert number 80 why fix this
+[33m961dbcb[m ab next work jo if anyone authentication system ka logic mongodb se conn
+[33m381e17e[m hamare app ka naam kya hai need hai string mai replace karna hai
+[33m7c627b1[m do this work - mujhe firebase db use nahi karna hai mai mongodb databse
+[33mdb7f044[m keh raha hai ki check your serve acc credentials. failed to parse PK inv
+[33m35b55f8[m maine kya kaha ki jjaise hi koi register kare to automatic mere fireStor
+[33m9b23c01[m again signin logic system pura build karo phir se or jo creator register
+[33m9212712[m ye kaam karo ki jo authenticaton based logic hai usko phirse develop kar
+[33mf0f5aa0[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m72241bf[m dekho register uer ho raha hai bss ab okayy lekin import { initializeApp
+[33m6207cf7[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m40cb100[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m0158da7[m yaar please just eliminate this fix it and working
+[33m4368e01[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8bd23a4[m ek kaam karo phir se re build karo register and login system with more s
+[33m56f7b5b[m yaar tum kuch galti kar rahe ho or logic and connection mistake krr rahe
+[33m9b85ea9[m register ke liye name email or password kya validation hai mujhe invalid
+[33mb206edf[m rewrite the register and login system logic and update changes where it
+[33m52c8afe[m failed to initialise firebase services on the server please check server
+[33m82fa6c3[m bus register mai problem ho rahi hai config karne mai ye final fix kardo
+[33m89ec72f[m register ho gaya successfully but signin nahi ho pa rha hu console err a
+[33m9de257d[m ek kaam karo ki ye jo authentication system tumne design kiya hai or str
+[33m3753754[m abhi bhi same error hit ho raha hai ye final fix karo thik
+[33mbf83da8[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m19699e9[m Console Error Error: Failed to fetch  hit console error when click on si
+[33m3087664[m bol raha hai ki tum getUserByEmail() call kar rahe ho server side but fr
+[33mf07508f[m mujhe chatgpt ne ye bataya hai  registration failure + “check server con
+[33mdee16cc[m # This is the URL of the FastAPI backend that the app will communicate w
+[33mf473806[m mujhe behtar error message nahi chahiye final fixed code chahiye
+[33mf608da3[m registration fialed keh raha hai please check server configuratioin iss
+[33ma0ee669[m isse final fix karo and working or ye rahi sari .env file ki values ab c
+[33m7de8ecc[m still hit the same error bol rahahai registration failed add firebase cr
+[33m5c95ddd[m registration failed keh raha hai ki please add firebase credentials to y
+[33m3105046[m registration failed - firestore is not initialized check firebase admin
+[33ma37d49a[m when I click on creat account show registration fialed configured error
+[33m8744f47[m means agar koi register kare to db mai save ho jaye right but agar fireS
+[33md39bb1d[m ye console error fix karo na ful and final and working please
+[33ma81bd17[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mdb430f0[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m6fd7e8d[m work 1 - ye error fix and working karo, work 2 - mera register and signi
+[33m5bf1325[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m5211ada[m nahi koi baat nahi mai external dn integrate kr lunga mera server or abc
+[33m17491a4[m main build > firestore Database option pe gaya tha but waha usne kaha ki
+[33m0edb939[m thats great Great job. Next work Connect Firestore database to this proj
+[33m715aefb[m work 1- ek kaam karo abhi ke liye google based authentication hata do pu
+[33m1f52a8c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m3f2ffd1[m fix this error and working and haa ek or feature add karo charts mai ki
+[33mde8aab3[m mujhe ek aisa feature ad karna hai analytics page mai creator ke jaha vo
+[33mc654bed[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m09f8b8d[m For now remove the login based system which you implement we futrther co
+[33ma38bda3[m as such I am not using any google based login system so there as such no
+[33mb77ec86[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m28310c7[m fix it and working
+[33mc618b8c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m4746736[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m573e626[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m7529548[m Still not fetching the exact data from the channel just verify one and s
+[33me2cf63c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8768d96[m No data still not correct because maine jiski id connect kari hai uske v
+[33mee823d2[m I want the real time creators status exact data from the youtube after v
+[33m9ca73a6[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m8f2831c[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1a476f9[m hum 15.3.3 use  kar rahe hai right
+[33m667750d[m aisa to nahi ki cloud functions ki wajah hi se hame paid feature wala er
+[33m3a924f4[m abhi sirf maine hosting deploy ki hai kyuki wahi paid error aa raha hai
+[33m02ade08[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m94da57a[m but agar mai firebase deploy run karunga to error aa gya phir wahi wala
+[33m906885e[m AIzaSyDqTvZ8e4INTIOos-f0y-ACQzQR4YRXK_k ye hai youtube api key update ka
+[33mb8591a9[m Do not use Firebase Authentication or Google Sign-In in this app.
+[33m80933b1[m .env file to totally empty hai yaar kya kar rahe ho
+[33ma53e012[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m423441c[m first point  "rewrites": [       {         "source": "**",         "func
+[33m5ebc513[m https://console.firebase.google.com/project/shieldview-5ns5s/usage/detai
+[33m278e2d4[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m76defd3[m I want the NEXTAUTH_URL where to find
+[33m1401c9f[m jab maine youtube pe click karke continue kiya google pe to vo mujhe ye
+[33m3903b30[m aab deploy karna hai kuch ya nahi
+[33m5b4df1a[m haa deploy ho gaye changes maine sirf hoistiing deploy ki hai cloud func
+[33me86855a[m dekho artifactregistry.googleapis.com isko hatao or isse related jitna l
+[33m35601c7[m firebase deploy
+[33m95d7078[m abhi bhi same  erro aa raha hai ki aap Blaze feature use kar rahe hai tu
+[33m503de09[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m644933f[m pakka ek baar phir check kr lo changes
+[33m0d7da9c[m still receive the same deployement error mujhe abhi free plan mai hi wor
+[33m378a498[m i  deploying functions, hosting i  functions: preparing codebase firebas
+[33ma886c9c[m hit this error while Error: Cannot deploy a web framework from source b
+[33m477ab2b[m kuch aise route mai logic thik karo ki mai firebase welcome hosting page
+[33m340f829[m when I sign in with google give acces to youtube and continue I am redir
+[33md14a644[m after give youtube acceess and continue git this Welcome Firebase Hostin
+[33m9654dda[m done jo bola tumne
+[33m5799ad3[m still hit this error Access blocked: This app’s request is invalid
+[33m71ab7a6[m mujhe apna app ab sirf deploy krna hai but vo bol raha hai ki firebase.j
+[33mc1e0712[m how to find this NEXT_PUBLIC_FIREBASE_
+[33m1fbefb8[m ye meri project id hai - shieldview-5ns5s, ye Client ID - 1073050793556
+[33m0db9314[m Your Firebase Project ID Use this ID to find your project in the Firebas
+[33m100ad81[m asia to nahi jo maine project select kiya hai mere google console pr or
+[33mad030f9[m vahi error hit kr raha hu mai aisa kyu kya koi possible solution nahi ha
+[33mb86100e[m abto mujhe sirf real time data show krna hai to authentication start kar
+[33m3c46e7c[m chart types or add karo jo thoda simple way mai bhi show kare analytics
+[33m4731ea0[m thoda spacing do chart mai or selection opton mai thoda spacing do acha
+[33m5258282[m or kuch charts options do for user gwowth and platform activity separate
+[33m515aa48[m but mai date ya days years or month wise select kar saku thoda advance f
+[33m0ebf001[m I see this error with the app, reported by NextJS, please fix it. The er
+[33ma4b51a7[m add the fucntion to theadmin panel with analytics option hamari app ki a
+[33mc2deb93[m to kuch aisa nahi ho sakta ki bina google login ke bhi real time data an
+[33md654adf[m kahi ye error to problem create nahi kr raha hai mere is issue mai
+[33m4ca2755[m abhi bhi wahi error aa raha hai final fix karo and working
+[33m79f3233[m kahi ye issue to nahi hai maine  Authorized redirect URIs  mai ye url da
+[33md38e24a[m ye kya error hai fix karo isse and working karo
+[33m9875246[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m162de6f[m I see this error with the app, reported by NextJS, please fix it. The er
+[33maa6b9e4[m maine youtube api enable kr di hai and OAUTH 2.0 client id - 10730507935
+[33m7b13d5b[m now i want to add the feature when the creator add their youtube account
+[33m0ecdba6[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mcae0f93[m I see this error with the app, reported by NextJS, please fix it. The er
+[33ma67770b[m and now i want when user koi bhi social media ko enable kare to usko con
+[33m946012c[m in the creator panel settings mai connected Platforms mai use ek baar ma
+[33m318fdc4[m I see this error with the app, reported by NextJS, please fix it. The er
+[33me6d8f50[m mujhe spacing chahiye content ke bich mai in jab mai kisi strike req ko
+[33m8c9755a[m thoda spacing de do req ke between interactive lage
+[33mf5d99b1[m but I want the list of approved rejected strike request in the admin str
+[33m11c2019[m thats great Now i want when the user Submit report it reflect on the adm
+[33mefd41eb[m okay so add the function for the creator can also upload the video or im
+[33m45c9ef1[m the admin personal account details bhi banao uska email  profile picture
+[33mac4be2e[m make a settings UI for the admin settings option interactive and jo rele
+[33m88d80f4[m to id kaise pata chalege
+[33m32cf8ab[m ek kaam karo onlinewlallah99@gmail.com ko replace krke guddumis003@gmail
+[33m700a842[m onlinewlallah99@gmail.com ek entry create karo jab approve kru to muje r
+[33m93cb31a[m suppose for claring ek demo de sakte ho
+[33mc091c3d[m If I approve the user so in real time the creator receive the mail on hi
+[33mf6ae641[m when I click on nav opton reactivation request so hit this erro fix this
+[33mb760614[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mf45f56f[m and when I suspend the creator to when the creator access any options to
+[33m7f8e9ab[m i want when I click on the delete creator so that creator automatically
+[33m3168fc7[m but mai ye chahta hu ki main hi as a admin rahu koi as admin login na ka
+[33ma6a51af[m now i want to add functionm on admin UI on user management option which
+[33m9f20eed[m Welcome nav option banao jaha user ki profile photo uska name or message
+[33m36fe170[m thoda spacing do nav otpions ke between okay
+[33m483b2ba[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mdbaf209[m firebase is not conigured. Please add your firebase env variables to the
+[33m5749682[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m2fec53d[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m282eefe[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m49e8ea9[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m340f629[m My content mai jab user click kare add new content to vo new content add
+[33m4ae267d[m overview hata do
+[33m878deff[m Hydration failed because the server rendered HTML didn't match the clien
+[33md4501ca[m abhi bhi work nahi kr raha hai phir se overview ka logic likho redefine
+[33m0acba24[m when i click to Overview option to redirect nahi ho raha hu why jabki ki
+[33m6a74333[m main overview option ko click kr raha hu par ja redirect nahi ho pa raha
+[33mfc106c3[m I see this error with the app, reported by NextJS, please fix it. The er
+[33m1ff98ec[m but still not visible the photo which i uploaded in the settings option
+[33m88c0e44[m add the options panel in creators dashboard to see the overview related
+[33me54e9cc[m add the profile upload on the creators account settings and the user pro
+[33m9bd2fcb[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mc31a207[m I see this error with the app, reported by NextJS, please fix it. The er
+[33mcd7c0a1[m legacyBehavior` is deprecated and will be removed in a future release. A
+[33mf7a45a5[m mai ext module du ya kuch work baki hai is me
+[33m4d845ea[m MODULE 4: Creator Dashboard Features (React + Firestore)
+[33m0848eff[m MODULE 3: Cloud Functions
+[33m85b1e4d[m module two feature complete
+[33meda4593[m Create these Firestore collections:
+[33m83b4c15[m Updated app
+[33m3696b98[m initial scaffold

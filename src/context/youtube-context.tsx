@@ -22,14 +22,31 @@ export function YouTubeProvider({ children }: { children: React.ReactNode }) {
   const isYouTubeConnected = !isLoading && !!(user?.youtubeChannelId || user?.youtubeChannel?.id);
   const [channelId, setChannelId] = React.useState<string | null>(user?.youtubeChannelId || user?.youtubeChannel?.id || null);
 
-  // setIsYouTubeConnected is now a no-op for compatibility
-  const setIsYouTubeConnected = () => {};
+  // setIsYouTubeConnected will trigger the auto-connecting flow
+  const setIsYouTubeConnected = (isConnected: boolean) => {
+    if (isConnected) {
+      // indicate we're auto-connecting so UI shows the connect loader
+      dashboardData?.setAutoConnecting?.(true);
+      // give the dashboard a small kick to update progress
+      // best-effort: if dashboard exposes progress setter via context, update indirectly
+    } else {
+      dashboardData?.setAutoConnecting?.(false);
+    }
+  };
 
   React.useEffect(() => {
-    if (!isLoading) {
-      setChannelId(user?.youtubeChannelId || user?.youtubeChannel?.id || null);
+    // update channel id when user data becomes available
+    const newChannel = user?.youtubeChannelId || user?.youtubeChannel?.id || null;
+    // If channel just appeared, begin auto-connecting flow
+    setChannelId(newChannel);
+    if (newChannel && isLoading) {
+      dashboardData?.setAutoConnecting?.(true);
     }
-  }, [user?.youtubeChannelId, user?.youtubeChannel?.id, isLoading]);
+    // If loading finished, clear auto-connecting
+    if (!isLoading) {
+      dashboardData?.setAutoConnecting?.(false);
+    }
+  }, [isYouTubeConnected, isLoading]);
 
   return (
     <YouTubeContext.Provider value={{ isYouTubeConnected, setIsYouTubeConnected, channelId, setChannelId }}>

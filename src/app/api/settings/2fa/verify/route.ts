@@ -19,5 +19,18 @@ export async function POST(req: Request) {
   if (!verified) return NextResponse.json({ error: 'Invalid code' }, { status: 401 });
   user.twoFactorEnabled = true;
   await user.save();
+
+  // Send security email
+  try {
+    const { sendEmail } = await import('@/lib/email-service');
+    await sendEmail({
+      to: email,
+      subject: '🔐 2FA Enabled - CreatorShield',
+      html: `<div style="font-family: Arial, sans-serif; padding: 20px;"><h2>2FA Enabled</h2><p>Two-factor authentication has been enabled on your account.</p></div>`
+    });
+  } catch (error) {
+    console.error('Failed to send 2FA enabled email:', error);
+  }
+
   return NextResponse.json({ success: true });
 } 

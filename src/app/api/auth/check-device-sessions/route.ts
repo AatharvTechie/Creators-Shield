@@ -33,10 +33,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const db = await connectToDatabase();
-
     // Check if this device fingerprint already exists for this user
-    const existingSession = await db.collection('device_sessions').findOne({
+    const existingSession = await DeviceSession.findOne({
       userEmail,
       'deviceInfo.fingerprint': deviceInfo.fingerprint,
       isActive: true
@@ -44,7 +42,7 @@ export async function POST(request: NextRequest) {
 
     if (existingSession) {
       // Update last activity
-      await db.collection('device_sessions').updateOne(
+      await DeviceSession.updateOne(
         { _id: existingSession._id },
         { $set: { lastActivity: new Date() } }
       );
@@ -57,11 +55,11 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if we have any recent sessions for this user (within last 30 days)
-    const recentSessions = await db.collection('device_sessions').find({
+    const recentSessions = await DeviceSession.find({
       userEmail,
       createdAt: { $gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
       isActive: true
-    }).toArray();
+    });
 
     // If this is the first device or no recent sessions, it's not a new device
     if (recentSessions.length === 0) {
@@ -80,7 +78,7 @@ export async function POST(request: NextRequest) {
 
     if (similarDevice) {
       // Update the similar device's activity
-      await db.collection('device_sessions').updateOne(
+      await DeviceSession.updateOne(
         { _id: similarDevice._id },
         { $set: { lastActivity: new Date() } }
       );
