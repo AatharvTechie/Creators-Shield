@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authMiddleware, premiumOnlyMiddleware, runMiddlewares } from '@/lib/middleware';
-import ERAAutomationService from '@/services/eraAutomationService';
+import { eraAutomationService } from '@/services/eraAutomationService';
 
 // Get user's automation settings and alerts
 export async function GET(req: NextRequest) {
@@ -13,13 +13,13 @@ export async function GET(req: NextRequest) {
 
   try {
     if (type === 'alerts') {
-      const alerts = await ERAAutomationService.getUserAlerts(userId);
+      const alerts = await eraAutomationService.getActiveAlerts(userId);
       return NextResponse.json({ alerts });
     }
 
     if (type === 'run') {
       // Run all automations for user
-      await ERAAutomationService.runAutomationsForUser(userId);
+      await eraAutomationService.runAutomationsForUser(userId);
       return NextResponse.json({ message: 'Automations executed successfully' });
     }
 
@@ -40,11 +40,15 @@ export async function POST(req: NextRequest) {
   try {
     const { automationType, settings } = await req.json();
 
-    const automation = await ERAAutomationService.setupAutomation(userId, automationType, settings);
-    
-    return NextResponse.json({ 
-      message: 'Automation setup successfully',
-      automation
+    const success = await eraAutomationService.configureAutomation(userId, {
+      type: automationType,
+      enabled: true,
+      settings
+    });
+
+    return NextResponse.json({
+      message: success ? 'Automation setup successfully' : 'Failed to setup automation',
+      success
     });
   } catch (error) {
     console.error('ERA Automation Setup Error:', error);
@@ -62,9 +66,9 @@ export async function PUT(req: NextRequest) {
   try {
     const { alertId } = await req.json();
 
-    await ERAAutomationService.markAlertRead(alertId, userId);
-    
-    return NextResponse.json({ message: 'Alert marked as read' });
+    const success = await eraAutomationService.dismissAlert(alertId);
+
+    return NextResponse.json({ message: success ? 'Alert marked as read' : 'Failed to update alert' });
   } catch (error) {
     console.error('ERA Alert Update Error:', error);
     return NextResponse.json({ error: 'Failed to update alert' }, { status: 500 });
