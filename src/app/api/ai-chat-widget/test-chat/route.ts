@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import eraManager from '@/services/eraAIManager';
+import { eraAIManager as eraManager } from '@/services/eraAIManager';
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,46 +12,34 @@ export async function POST(req: NextRequest) {
     // Test context with sample data
     const testContext = {
       userId: context?.userId || 'test-user',
-      userName: context?.userName || 'Test Creator',
-      userPlan: context?.userPlan || 'premium',
-      analytics: {
-        totalViews: 125000,
-        monthlyViews: 45000,
-        engagementRate: 8.5,
-        topContent: 'How to Create Viral Content'
+      name: context?.userName || 'Test Creator', // Match UserContext interface
+      email: context?.userEmail || 'test@example.com',
+      preferences: {
+        language: 'en',
+        notification_frequency: 'real-time',
+        automation_level: 'basic'
       },
-      earnings: {
-        thisMonth: 2500,
-        lastMonth: 2100,
-        growth: 19,
-        nextPayout: 'Dec 15, 2024'
-      },
-      copyright: {
-        activeScans: 5,
-        issuesFound: 2,
-        resolved: 8
-      },
-      strategy: {
-        bestTime: '6:00 PM',
-        trendingTopics: ['AI Tools', 'Content Creation', 'Social Media Tips'],
-        gaps: 'Long-form tutorials',
-        competitors: 'Available'
-      }
+      chat_history: [],
+      analytics_data: [],
+      automation_settings: [],
+      ...context
     };
 
     // Process message with ERA AI Manager
-    const aiResponse = await eraManager.processMessage(message, testContext);
+    const aiResponse = await eraManager.processQuery(message, testContext as any);
 
     return NextResponse.json({
       response: aiResponse.response,
-      metadata: aiResponse.metadata,
+      type: aiResponse.type,
+      suggestions: aiResponse.suggestions,
+      requiresEscalation: aiResponse.requiresEscalation,
       testMode: true,
       timestamp: new Date().toISOString()
     });
 
   } catch (error) {
     console.error('Test Chat Error:', error);
-    
+
     // Fallback response
     const fallbackResponse = {
       response: `I'm ERA, your AI Account Manager! I can help you with:
@@ -64,14 +52,16 @@ export async function POST(req: NextRequest) {
 ⚙️ **Account Settings** - Manage your platform preferences
 
 What would you like help with today?`,
-      metadata: {
-        intent: 'welcome',
-        confidence: 0.9,
-        actions: ['Analytics', 'Earnings', 'Content Strategy', 'Copyright'],
-        suggestions: ['Try asking: "Show me my analytics"'],
-        testMode: true,
-        error: error.message
-      }
+      type: {
+        category: 'general',
+        complexity: 'simple',
+        confidence: 0,
+        requiresEscalation: false
+      },
+      suggestions: ['Try again', 'Contact support'],
+      requiresEscalation: true,
+      testMode: true,
+      error: error instanceof Error ? error.message : 'Unknown error'
     };
 
     return NextResponse.json(fallbackResponse);
@@ -84,7 +74,7 @@ export async function GET(req: NextRequest) {
     version: '1.0.0',
     capabilities: [
       'Analytics Queries',
-      'Earnings Analysis', 
+      'Earnings Analysis',
       'Content Strategy',
       'Copyright Protection',
       'General Account Management'
