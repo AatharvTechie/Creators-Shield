@@ -26,7 +26,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, Suspense } from 'react';
 import { formatNumber } from '@/lib/auth-utils';
 
 interface YouTubeData {
@@ -38,7 +38,7 @@ interface YouTubeData {
   };
 }
 
-export default function OverviewPage() {
+function DashboardOverviewContent() {
   const { user, usageStats, analytics, planFeatures, platformStatus, loading, refresh } = useDashboardData();
   const searchParams = useSearchParams();
 
@@ -74,23 +74,7 @@ export default function OverviewPage() {
   const loadingYouTube = loading; // It's part of the main loading now
 
   if (loading || !user) {
-    return (
-      <div className="space-y-6 animate-in fade-in duration-500">
-        <div className="flex justify-between items-center">
-          <div className="space-y-2">
-            <Skeleton className="h-8 w-48" />
-            <Skeleton className="h-4 w-32" />
-          </div>
-          <Skeleton className="h-10 w-24 rounded-lg" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
-        </div>
-      </div>
-    );
+    return <OverviewSkeleton />;
   }
 
   const userPlan = user.plan || 'free';
@@ -322,3 +306,32 @@ export default function OverviewPage() {
     </div>
   );
 }
+
+function OverviewSkeleton() {
+  return (
+    <div className="space-y-6 animate-in fade-in duration-500">
+      <div className="flex justify-between items-center">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-4 w-32" />
+        </div>
+        <Skeleton className="h-10 w-24 rounded-lg" />
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 rounded-xl" />)}
+      </div>
+    </div>
+  );
+}
+
+export default function OverviewPage() {
+  return (
+    <Suspense fallback={<OverviewSkeleton />}>
+      <DashboardOverviewContent />
+    </Suspense>
+  );
+}
+
